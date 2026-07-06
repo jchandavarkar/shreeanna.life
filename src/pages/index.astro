@@ -32,10 +32,10 @@ const stats = [
 ];
 
 const recipes = [
-  { title: 'Ragi Mudde + Gongura Mutton',   millet: 'Ragi',     time: '35 min', veg: false, color: '#8B4513' },
-  { title: 'Foxtail Millet Biryani',         millet: 'Foxtail',  time: '45 min', veg: true,  color: '#4A7C3F' },
-  { title: 'Bajra Chicken Khichdi',          millet: 'Bajra',    time: '40 min', veg: false, color: '#B8860B' },
-  { title: 'Jowar Bhakri + Paneer Tikka',    millet: 'Jowar',    time: '25 min', veg: true,  color: '#8B4513' },
+  { title: 'Ragi Mudde + Gongura Mutton',   millet: 'Ragi',     time: '35 min', veg: false, color: '#8B4513', image: '/images/recipes/ragi-mudde-gongura.jpg' },
+  { title: 'Foxtail Millet Biryani',         millet: 'Foxtail',  time: '45 min', veg: true,  color: '#4A7C3F', image: '/images/recipes/foxtail-biryani.jpg' },
+  { title: 'Bajra Chicken Khichdi',          millet: 'Bajra',    time: '40 min', veg: false, color: '#B8860B', image: '/images/recipes/bajra-khichdi.jpg' },
+  { title: 'Jowar Bhakri + Paneer Tikka',    millet: 'Jowar',    time: '25 min', veg: true,  color: '#8B4513', image: '/images/recipes/jowar-bhakri.jpg' },
   { title: 'Browntop Kheer',                 millet: 'Browntop', time: '20 min', veg: true,  color: '#A07830' },
   { title: 'Barnyard Millet Upma',           millet: 'Barnyard', time: '20 min', veg: true,  color: '#1A7A7A' },
 ];
@@ -51,6 +51,14 @@ const recipes = [
      Full-screen light hero with word-by-word reveal
 ════════════════════════════════════════════════════════ -->
 <section id="hero" class="relative overflow-hidden" style="height:100svh;min-height:640px;background:linear-gradient(160deg,#F3ECDA 0%,#EDE0C4 100%);">
+
+  <!-- Millet field photo -->
+  <img src="/images/hero-bg.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" />
+
+  <!-- Cream scrim — keeps bottom-left title legible, lets the photo breathe top-right -->
+  <div class="absolute inset-0 pointer-events-none"
+       style="background: linear-gradient(200deg, rgba(243,236,218,0.98) 0%, rgba(243,236,218,0.88) 32%, rgba(237,224,196,0.5) 62%, rgba(237,224,196,0.18) 100%);">
+  </div>
 
   <!-- Ambient colour wash -->
   <div class="absolute inset-0 pointer-events-none"
@@ -447,7 +455,10 @@ const recipes = [
         <a href={`/cooking/${r.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`}
            class="recipe-card group rounded-2xl overflow-hidden reveal bg-white/70"
            style={`border:1px solid ${r.color}30;transition-delay:${i*0.08}s;`}>
-          <div style={`height:3px;background:linear-gradient(to right,${r.color},transparent);`}></div>
+          {r.image
+            ? <div class="h-40 overflow-hidden"><img src={r.image} alt={r.title} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"/></div>
+            : <div style={`height:3px;background:linear-gradient(to right,${r.color},transparent);`}></div>
+          }
           <div class="p-6">
             <div class="flex items-center justify-between mb-4">
               <span class="text-[10px] uppercase tracking-widest font-bold" style={`color:${r.color}`}>

@@ -3,11 +3,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import RecipeCard from '../../components/RecipeCard.astro';
 
 const vegRecipes = [
-  { title: 'Ragi Dosa', millet: 'Finger Millet', time: '20 min', type: 'veg' as const, slug: 'ragi-dosa' },
-  { title: 'Jowar Bhakri', millet: 'Sorghum', time: '15 min', type: 'veg' as const, slug: 'jowar-bhakri' },
-  { title: 'Foxtail Biryani', millet: 'Foxtail Millet', time: '45 min', type: 'veg' as const, slug: 'foxtail-biryani' },
-  { title: 'Kodo Upma', millet: 'Kodo Millet', time: '15 min', type: 'veg' as const, slug: 'kodo-upma' },
-  { title: 'Bajra Roti', millet: 'Pearl Millet', time: '20 min', type: 'veg' as const, slug: 'bajra-roti' },
+  { title: 'Ragi Dosa', millet: 'Finger Millet', time: '20 min', type: 'veg' as const, slug: 'ragi-dosa', image: '/images/recipes/ragi-dosa.jpg' },
+  { title: 'Jowar Bhakri', millet: 'Sorghum', time: '15 min', type: 'veg' as const, slug: 'jowar-bhakri', image: '/images/recipes/jowar-bhakri.jpg' },
+  { title: 'Foxtail Biryani', millet: 'Foxtail Millet', time: '45 min', type: 'veg' as const, slug: 'foxtail-biryani', image: '/images/recipes/foxtail-biryani.jpg' },
+  { title: 'Kodo Upma', millet: 'Kodo Millet', time: '15 min', type: 'veg' as const, slug: 'kodo-upma', image: '/images/recipes/kodo-upma.jpg' },
+  { title: 'Bajra Roti', millet: 'Pearl Millet', time: '20 min', type: 'veg' as const, slug: 'bajra-roti', image: '/images/recipes/bajra-roti.jpg' },
   { title: 'Browntop Kheer', millet: 'Browntop Millet', time: '25 min', type: 'veg' as const, slug: 'browntop-kheer' },
   { title: 'Little Millet Sambar Rice', millet: 'Little Millet', time: '30 min', type: 'veg' as const, slug: 'little-millet-sambar-rice' },
   { title: 'Barnyard Millet Salad', millet: 'Barnyard Millet', time: '15 min', type: 'veg' as const, slug: 'barnyard-salad-bowl' },
@@ -15,8 +15,8 @@ const vegRecipes = [
 ];
 
 const nonVegRecipes = [
-  { title: 'Ragi Mudde + Gongura Mutton', millet: 'Finger Millet', time: '35 min', type: 'non-veg' as const, slug: 'ragi-mudde-gongura-mutton' },
-  { title: 'Bajra Chicken Khichdi', millet: 'Pearl Millet', time: '40 min', type: 'non-veg' as const, slug: 'bajra-chicken-khichdi' },
+  { title: 'Ragi Mudde + Gongura Mutton', millet: 'Finger Millet', time: '35 min', type: 'non-veg' as const, slug: 'ragi-mudde-gongura-mutton', image: '/images/recipes/ragi-mudde-gongura.jpg' },
+  { title: 'Bajra Chicken Khichdi', millet: 'Pearl Millet', time: '40 min', type: 'non-veg' as const, slug: 'bajra-chicken-khichdi', image: '/images/recipes/bajra-khichdi.jpg' },
   { title: 'Jowar Mutton Roti Wrap', millet: 'Sorghum', time: '30 min', type: 'non-veg' as const, slug: 'jowar-mutton-wrap' },
   { title: 'Foxtail Fish Curry Rice', millet: 'Foxtail Millet', time: '40 min', type: 'non-veg' as const, slug: 'foxtail-fish-curry' },
   { title: 'Kodo Keema Bowl', millet: 'Kodo Millet', time: '30 min', type: 'non-veg' as const, slug: 'kodo-keema-bowl' },
