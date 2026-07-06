@@ -1,17 +1,722 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 
+const millets = [
+  { name: 'Jowar',         hindi: 'ज्वार',     slug: 'jowar',    tagline: 'The King of Millets',          gi: 62,  protein: 10.4, fibre: 6.7,  color: '#8B4513', glow: 'rgba(139,69,19,0.35)'   },
+  { name: 'Bajra',         hindi: 'बाजरा',     slug: 'bajra',    tagline: 'Iron & Bone Powerhouse',       gi: 54,  protein: 11.6, fibre: 1.3,  color: '#B8860B', glow: 'rgba(184,134,11,0.35)'  },
+  { name: 'Ragi',          hindi: 'रागी',      slug: 'ragi',     tagline: '3× More Calcium Than Milk',   gi: 68,  protein: 7.3,  fibre: 3.6,  color: '#C17F59', glow: 'rgba(193,127,89,0.35)'  },
+  { name: 'Foxtail',       hindi: 'कंगनी',     slug: 'foxtail',  tagline: 'Oldest Grain in Asia',        gi: 50,  protein: 12.3, fibre: 8.0,  color: '#4A7C3F', glow: 'rgba(74,124,63,0.35)'   },
+  { name: 'Kodo',          hindi: 'कोदो',      slug: 'kodo',     tagline: 'Arthashastra\'s Sacred Grain', gi: 52,  protein: 9.8,  fibre: 5.2,  color: '#6B4FA0', glow: 'rgba(107,79,160,0.35)'  },
+  { name: 'Barnyard',      hindi: 'सामा',      slug: 'barnyard', tagline: 'The Fasting Grain of India',   gi: 50,  protein: 11.0, fibre: 10.1, color: '#1A7A7A', glow: 'rgba(26,122,122,0.35)'  },
+  { name: 'Browntop',      hindi: 'भूरी शीर्ष', slug: 'browntop', tagline: 'India\'s Rarest Grain, GI 45', gi: 45, protein: 11.5, fibre: 12.5, color: '#A07830', glow: 'rgba(160,120,48,0.35)'  },
+  { name: 'Little Millet', hindi: 'समाई',      slug: 'little',   tagline: 'The Perfect Rice Substitute', gi: 52,  protein: 7.7,  fibre: 7.6,  color: '#B06030', glow: 'rgba(176,96,48,0.35)'   },
+  { name: 'Proso',         hindi: 'चीना',      slug: 'proso',    tagline: 'Highest Protein of All 9',    gi: 71,  protein: 12.5, fibre: 2.2,  color: '#2E7D3A', glow: 'rgba(46,125,58,0.35)'   },
+];
+
+const healthStats = [
+  { value: 45,   suffix: '',  label: 'Lowest GI — Browntop millet',           sub: 'vs white rice at GI 73'     },
+  { value: 344,  suffix: 'mg', label: 'Calcium in Ragi per 100g',             sub: '3× more than cow\'s milk'   },
+  { value: 80,   suffix: '%',  label: 'Less water than paddy rice',           sub: 'millets need'               },
+  { value: 12.5, suffix: 'g',  label: 'Fibre in Browntop per 100g',          sub: 'highest of all Indian grains'},
+];
+
+const stats = [
+  '180 lakh tonnes produced · India 2024–25',
+  '9 millets · 1 knowledge home',
+  'GI 45–71 · lower than white rice (73)',
+  '₹8,000 crore govt allocation 2025–26',
+  '500+ Shree Anna startups',
+  '102 nations · Global Millets Conference 2023',
+  'Cultivated since 2500 BCE in India',
+  '80% less water than rice',
+];
+
+const recipes = [
+  { title: 'Ragi Mudde + Gongura Mutton',   millet: 'Ragi',     time: '35 min', veg: false, color: '#8B4513' },
+  { title: 'Foxtail Millet Biryani',         millet: 'Foxtail',  time: '45 min', veg: true,  color: '#4A7C3F' },
+  { title: 'Bajra Chicken Khichdi',          millet: 'Bajra',    time: '40 min', veg: false, color: '#B8860B' },
+  { title: 'Jowar Bhakri + Paneer Tikka',    millet: 'Jowar',    time: '25 min', veg: true,  color: '#8B4513' },
+  { title: 'Browntop Kheer',                 millet: 'Browntop', time: '20 min', veg: true,  color: '#A07830' },
+  { title: 'Barnyard Millet Upma',           millet: 'Barnyard', time: '20 min', veg: true,  color: '#1A7A7A' },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Shree Anna | India's Complete Millet Guide — History, Nutrition, Recipes"
+  description="The definitive documentary guide to Shree Anna millets — 9 grains, 8,000 years of history, farming, health science, recipes, and government schemes."
+>
+
+<!-- ═══════════════════════════════════════════════════════
+     CHAPTER 0 — THE OPENING
+     Full-screen light hero with word-by-word reveal
+════════════════════════════════════════════════════════ -->
+<section id="hero" class="relative overflow-hidden" style="height:100svh;min-height:640px;background:linear-gradient(160deg,#F3ECDA 0%,#EDE0C4 100%);">
+
+  <!-- Ambient colour wash -->
+  <div class="absolute inset-0 pointer-events-none"
+       style="background: radial-gradient(ellipse at 30% 70%, rgba(139,74,43,0.10) 0%, transparent 55%);">
+  </div>
+
+  <!-- Content — positioned bottom-left, documentary style -->
+  <div class="relative z-10 h-full flex flex-col justify-end max-w-7xl mx-auto px-8 sm:px-14 pb-20 sm:pb-28">
+
+    <div class="chapter-badge mb-6 opacity-0 animate-[word-rise_0.8s_0.2s_forwards]" style="color:#8B4A2B;">
+      Chapter I · The Ancient Grain
+    </div>
+
+    <h1 class="cinema-title text-[#2B2018] opacity-0 animate-[word-rise_1s_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards] mb-5">
+      Shree<br/>
+      <em class="not-italic text-[#8B4A2B]">Anna</em>
+    </h1>
+
+    <p class="font-display italic text-[#6B5B45] mb-10 opacity-0 animate-[word-rise_0.9s_1.1s_forwards]"
+       style="font-family:'Cormorant Garamond',serif; font-size:clamp(1.1rem,2.5vw,1.8rem); font-weight:300; font-style:italic; max-width:520px; line-height:1.5;">
+      India's ancient grain. Your complete guide to the food that fed this civilisation for 8,000 years.
+    </p>
+
+    <div class="flex flex-wrap gap-4 opacity-0 animate-[word-rise_0.8s_1.5s_forwards]">
+      <a href="/millets"
+         class="inline-flex items-center gap-2.5 bg-[#C9930A] text-[#2B2018] text-sm font-bold px-7 py-3.5 rounded-full hover:bg-amber-400 transition-colors shadow-lg shadow-black/10">
+        Explore 9 Millets
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+      </a>
+      <a href="/history"
+         class="inline-flex items-center gap-2 border border-[#8B4A2B]/25 text-[#2B2018] text-sm font-medium px-7 py-3.5 rounded-full hover:bg-white/50 transition-colors">
+        8,000 Years of History
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="scroll-indicator absolute bottom-8 left-1/2 flex flex-col items-center gap-2 text-[#6B5B45]/70 text-[10px] tracking-[0.3em] uppercase"
+       style="transform:translateX(-50%)">
+    <span>Scroll</span>
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     STATS TICKER
+════════════════════════════════════════════════════════ -->
+<div class="stat-bar py-3 text-[11px] font-medium tracking-wide select-none">
+  <div class="stat-bar-inner">
+    {[...stats, ...stats].map(s => (
+      <span class="inline-flex items-center gap-4 mr-14">
+        <span style="color:#F0E6C8">◆</span>
+        {s}
+      </span>
+    ))}
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CHAPTER 1 — THE ORIGIN
+     Sticky scroll storytelling — 3 scenes
+════════════════════════════════════════════════════════ -->
+<section class="sticky-story-outer" style="height:380vh;" id="origin-outer">
+  <div class="sticky-story-inner" style="background:linear-gradient(160deg, #F3ECDA 0%, #EDE0C4 100%);">
+
+    <!-- Ghost chapter number -->
+    <div class="chapter-num absolute right-0 top-0 text-[#8B4A2B] pointer-events-none select-none hidden lg:block"
+         style="font-size:clamp(12rem,32vw,42rem);opacity:0.05;line-height:1;font-family:'Cormorant Garamond',serif;font-weight:300;letter-spacing:-0.08em;">
+      01
+    </div>
+
+    <!-- Ambient glow that shifts per scene -->
+    <div id="scene-glow" class="absolute inset-0 pointer-events-none transition-all duration-1000"
+         style="background: radial-gradient(ellipse at 15% 80%, rgba(201,147,10,0.12) 0%, transparent 50%);">
+    </div>
+
+    <!-- Scene 0 — The Dawn -->
+    <div class="story-scene active px-8 sm:px-16 lg:px-24" id="scene-0">
+      <div class="max-w-2xl">
+        <div class="chapter-badge mb-6" style="color:#8B4A2B;">Chapter I · The Dawn</div>
+        <h2 class="cinema-title-md text-[#2B2018] mb-7"
+            style="font-family:'Cormorant Garamond',serif;font-weight:300;">
+          8,000<br/>years ago
+        </h2>
+        <p class="narrator mb-5" style="color:#6B2737;">
+          "In the Deccan plateau, long before rice arrived from the east, a farmer harvested the first jowar under a monsoon sky..."
+        </p>
+        <p class="text-[#6B5B45] text-sm leading-relaxed max-w-md">
+          Millet grains found at Harappan sites — Mohenjo-Daro, Lothal, Harappa — confirm cultivation since 2500 BCE.
+          Mentioned in the Rigveda. Recorded in Kautilya's Arthashastra. The original grain of this civilisation.
+        </p>
+        <div class="mt-8 flex gap-6">
+          <div>
+            <div class="font-display text-4xl font-light text-[#8B4A2B]" style="font-family:'Cormorant Garamond',serif;">2500</div>
+            <div class="text-[10px] tracking-widest uppercase text-[#6B5B45]/70 mt-1">BCE — Harappan evidence</div>
+          </div>
+          <div>
+            <div class="font-display text-4xl font-light text-[#8B4A2B]" style="font-family:'Cormorant Garamond',serif;">40%</div>
+            <div class="text-[10px] tracking-widest uppercase text-[#6B5B45]/70 mt-1">of India's grain in 1960</div>
+          </div>
+          <div>
+            <div class="font-display text-4xl font-light text-[#8B4A2B]" style="font-family:'Cormorant Garamond',serif;">9</div>
+            <div class="text-[10px] tracking-widest uppercase text-[#6B5B45]/70 mt-1">Sacred Shree Anna grains</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 1 — The Fall -->
+    <div class="story-scene px-8 sm:px-16 lg:px-24" id="scene-1">
+      <div class="max-w-2xl">
+        <div class="chapter-badge mb-6" style="color:#8B4A2B;">Chapter I · The Interruption</div>
+        <h2 class="cinema-title-md text-[#2B2018] mb-7"
+            style="font-family:'Cormorant Garamond',serif;font-weight:300;">
+          1965:<br/>The Green<br/>Revolution
+        </h2>
+        <p class="narrator mb-5" style="color:#6B2737;">
+          "Then came the subsidies. The HYV seeds. The guaranteed prices for wheat and rice. And in thirty years, millet nearly vanished from India's plate..."
+        </p>
+        <p class="text-[#6B5B45] text-sm leading-relaxed max-w-md">
+          From 36.9 million hectares in 1965 to 14.7 million by 2015 — a 60% collapse in millet cultivation.
+          The grain that needed no irrigation, no pesticides, no chemicals, was abandoned for crops that needed all three.
+        </p>
+        <div class="mt-8 inline-block border border-[#8B4A2B]/15 rounded-xl p-4 bg-white/50">
+          <div class="text-xs text-[#6B5B45]/80 uppercase tracking-widest mb-2">Millet area under cultivation</div>
+          <div class="flex items-end gap-6">
+            <div><span class="font-display text-3xl text-[#8B4A2B]" style="font-family:'Cormorant Garamond',serif;">36.9M</span><span class="text-[#6B5B45]/70 text-xs ml-1">ha · 1965</span></div>
+            <div class="text-[#6B5B45]/40 text-2xl">→</div>
+            <div><span class="font-display text-3xl text-[#C17F59]" style="font-family:'Cormorant Garamond',serif;">14.7M</span><span class="text-[#6B5B45]/70 text-xs ml-1">ha · 2015</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 2 — The Revival -->
+    <div class="story-scene px-8 sm:px-16 lg:px-24" id="scene-2">
+      <div class="max-w-2xl">
+        <div class="chapter-badge mb-6" style="color:#8B4A2B;">Chapter I · The Return</div>
+        <h2 class="cinema-title-md text-[#2B2018] mb-7"
+            style="font-family:'Cormorant Garamond',serif;font-weight:300;">
+          2023:<br/>Shree Anna<br/>Reborn
+        </h2>
+        <p class="narrator mb-5" style="color:#6B2737;">
+          "India declared 2023 the International Year of Millets. And the world listened. 102 nations gathered in New Delhi. The grandmothers had been right all along..."
+        </p>
+        <p class="text-[#6B5B45] text-sm leading-relaxed max-w-md">
+          ₹8,000+ crore in government schemes. 500+ startups. IIMR Hyderabad named Global Centre of Excellence.
+          Urban India rediscovering what rural India never forgot — that Shree Anna is not a trend. It is a homecoming.
+        </p>
+        <a href="/history"
+           class="mt-8 inline-flex items-center gap-2 border border-[#8B4A2B]/30 text-[#8B4A2B] text-sm font-medium px-6 py-2.5 rounded-full hover:bg-[#8B4A2B]/10 transition-colors">
+          Read the full history
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scene indicator dots -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-2.5 z-20">
+      {[0,1,2].map(i => (
+        <div class="scene-dot w-1.5 h-1.5 rounded-full transition-all duration-500"
+             style={`background: ${i===0 ? '#C9930A' : 'rgba(139,74,43,0.2)'}`}
+             data-dot={i}></div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CHAPTER 2 — THE 9 MILLETS
+     Horizontal scroll gallery
+════════════════════════════════════════════════════════ -->
+<section class="bg-[#F3ECDA] py-20 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-8 sm:px-14 mb-10">
+    <div class="flex items-end justify-between">
+      <div class="reveal">
+        <div class="chapter-badge mb-5" style="color:#C17F59;">Chapter II · The Nine Grains</div>
+        <h2 class="font-display leading-none text-[#2B2018]"
+            style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(3rem,9vw,8rem);letter-spacing:-0.03em;line-height:0.9;">
+          The 9<br/>Shree Anna
+        </h2>
+      </div>
+      <a href="/millets" class="hidden sm:inline-flex items-center gap-2 text-sm font-medium text-[#8B4A2B] border-b border-[#C9930A]/50 pb-0.5 hover:border-[#C9930A] transition-colors reveal reveal-delay-2">
+        Compare all 9 →
+      </a>
+    </div>
+    <p class="mt-4 font-display italic text-[#6B5B45] reveal reveal-delay-1"
+       style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:300;font-style:italic;">
+      Drag to explore · Each grain a 4,000-year story
+    </p>
+  </div>
+
+  <!-- Horizontal reel -->
+  <div class="millet-reel flex gap-4 px-8 sm:px-14 pb-6" id="millet-reel">
+    {millets.map((m, i) => (
+      <a href={`/millets/${m.slug}`}
+         class="millet-snap millet-cinema-card rounded-2xl overflow-hidden block reveal"
+         style={`
+           width: clamp(240px, 28vw, 320px);
+           min-height: 420px;
+           background: linear-gradient(160deg, ${m.color}1A 0%, #FFFFFF 100%);
+           border: 1px solid ${m.color}40;
+           flex-shrink: 0;
+           transition-delay: ${i * 0.05}s;
+         `}>
+
+        <!-- Top gradient flash -->
+        <div style={`height:3px;background:linear-gradient(to right,${m.color},transparent);`}></div>
+
+        <div class="relative z-10 p-7 h-full flex flex-col justify-between" style={`min-height:420px;`}>
+
+          <!-- Number -->
+          <div class="font-display text-[5rem] font-light leading-none opacity-10 select-none"
+               style={`font-family:'Cormorant Garamond',serif;color:${m.color};letter-spacing:-0.04em;`}>
+            {String(i+1).padStart(2,'0')}
+          </div>
+
+          <div>
+            <!-- Glow dot -->
+            <div class="w-2 h-2 rounded-full mb-5 shadow-lg"
+                 style={`background:${m.color};box-shadow:0 0 16px 4px ${m.glow};`}></div>
+
+            <!-- Hindi name -->
+            <div class="text-[#6B5B45] text-sm mb-1 font-medium">{m.hindi}</div>
+
+            <!-- English name -->
+            <h3 class="font-display text-[#2B2018] font-light leading-tight mb-2"
+                style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,2.6rem);">
+              {m.name}
+            </h3>
+
+            <!-- Tagline -->
+            <p class="text-[#6B5B45] text-xs leading-relaxed mb-5">{m.tagline}</p>
+
+            <!-- Chips -->
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[10px] px-2.5 py-1 rounded-full border border-[#DDD0B8] text-[#6B5B45]">GI {m.gi}</span>
+              <span class="text-[10px] px-2.5 py-1 rounded-full border border-[#DDD0B8] text-[#6B5B45]">{m.protein}g protein</span>
+              <span class="text-[10px] px-2.5 py-1 rounded-full border border-[#DDD0B8] text-[#6B5B45]">{m.fibre}g fibre</span>
+            </div>
+
+            <!-- Arrow -->
+            <div class="mt-5 flex items-center gap-1.5 text-xs font-medium" style={`color:${m.color};`}>
+              Full encyclopedia
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </div>
+          </div>
+        </div>
+      </a>
+    ))}
+
+    <!-- End card -->
+    <div class="millet-snap rounded-2xl overflow-hidden flex-shrink-0 flex items-center justify-center"
+         style="width:clamp(200px,22vw,260px);min-height:420px;background:rgba(201,147,10,0.06);border:1px solid rgba(201,147,10,0.25);">
+      <div class="text-center p-8">
+        <div class="font-display text-5xl font-light text-[#8B4A2B] mb-3" style="font-family:'Cormorant Garamond',serif;">All 9</div>
+        <p class="text-[#6B5B45] text-sm mb-5">Compare nutrition, GI, and uses side by side</p>
+        <a href="/millets" class="inline-block text-xs font-medium border border-[#C9930A]/50 text-[#8B4A2B] px-5 py-2 rounded-full hover:bg-[#C9930A]/10 transition-colors">View full guide →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CHAPTER 3 — WHAT MILLETS DO
+     Light chapter — animated health stats
+════════════════════════════════════════════════════════ -->
+<section class="relative overflow-hidden py-24 sm:py-36" style="background:linear-gradient(160deg,#EDE0C4 0%,#F3ECDA 100%);">
+
+  <!-- Ghost number -->
+  <div class="chapter-num absolute left-0 top-0 text-[#8B4A2B] pointer-events-none hidden lg:block"
+       style="font-size:clamp(10rem,28vw,38rem);opacity:0.05;line-height:1;font-family:'Cormorant Garamond',serif;font-weight:300;letter-spacing:-0.07em;">
+    03
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-8 sm:px-14">
+
+    <div class="mb-16 reveal">
+      <div class="chapter-badge mb-5" style="color:#8B4A2B;">Chapter III · The Science</div>
+      <h2 class="cinema-title-md text-[#2B2018]"
+          style="font-family:'Cormorant Garamond',serif;font-weight:300;">
+        What millets<br/>do to your body
+      </h2>
+      <p class="narrator mt-5 max-w-xl" style="color:#6B2737;">
+        "Your grandmother soaked them overnight, ground them at dawn, and cooked them on iron. She was practising precision nutrition before the word existed."
+      </p>
+    </div>
+
+    <!-- Stat grid -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+      {healthStats.map((s, i) => (
+        <div class="reveal" style={`transition-delay:${i*0.12}s;`}>
+          <div class="rounded-2xl border border-[#8B4A2B]/12 p-6 hover:border-[#C9930A]/40 transition-colors bg-white/60">
+            <div class="font-display font-light text-[#8B4A2B] mb-2 counter"
+                 data-target={s.value}
+                 data-suffix={s.suffix}
+                 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4rem);line-height:1;">
+              {s.value}{s.suffix}
+            </div>
+            <div class="text-[#2B2018] text-sm font-medium mb-1">{s.label}</div>
+            <div class="text-[#6B5B45] text-xs">{s.sub}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- GI comparison bar chart -->
+    <div class="rounded-2xl border border-[#8B4A2B]/12 p-8 mb-10 reveal bg-white/50">
+      <h3 class="text-[#2B2018] font-semibold mb-6 text-sm tracking-wider uppercase">Glycemic Index — Millets vs Common Carbs</h3>
+      <div class="space-y-3">
+        {[
+          { name: 'White Rice',   gi: 73, color: '#B03A3A' },
+          { name: 'White Bread',  gi: 75, color: '#B03A3A' },
+          { name: 'Ragi',         gi: 68, color: '#C9930A' },
+          { name: 'Jowar',        gi: 62, color: '#C9930A' },
+          { name: 'Bajra',        gi: 54, color: '#4A7C3F' },
+          { name: 'Foxtail',      gi: 50, color: '#4A7C3F' },
+          { name: 'Barnyard',     gi: 50, color: '#4A7C3F' },
+          { name: 'Browntop',     gi: 45, color: '#2E6B36' },
+        ].map(r => (
+          <div class="flex items-center gap-4">
+            <div class="text-[#6B5B45] text-xs w-24 shrink-0 text-right">{r.name}</div>
+            <div class="flex-1 bg-[#8B4A2B]/8 rounded-full h-2 overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-1000 gi-bar"
+                   style={`width:0%;background:${r.color};`}
+                   data-width={`${r.gi}%`}></div>
+            </div>
+            <div class="text-xs font-bold w-7 shrink-0" style={`color:${r.color}`}>{r.gi}</div>
+          </div>
+        ))}
+      </div>
+      <p class="text-[#6B5B45]/70 text-[10px] mt-4">GI ≤55 = Low · 56–69 = Medium · ≥70 = High. Source: NIN Hyderabad, IIMR</p>
+    </div>
+
+    <div class="flex flex-wrap gap-4 reveal">
+      <a href="/health" class="inline-flex items-center gap-2 bg-[#C9930A] text-[#2B2018] font-bold text-sm px-7 py-3 rounded-full hover:bg-amber-400 transition-colors">
+        Full Health Guides
+      </a>
+      <a href="/health/diabetes" class="inline-flex items-center gap-2 border border-[#8B4A2B]/20 text-[#2B2018] text-sm px-7 py-3 rounded-full hover:bg-white/50 transition-colors">
+        Millets & Diabetes →
+      </a>
+      <a href="/health/pcos" class="inline-flex items-center gap-2 border border-[#8B4A2B]/20 text-[#2B2018] text-sm px-7 py-3 rounded-full hover:bg-white/50 transition-colors">
+        Millets & PCOS →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CHAPTER 4 — THE KITCHEN
+     Warm parchment section — recipes
+════════════════════════════════════════════════════════ -->
+<section class="relative py-24 overflow-hidden" style="background:linear-gradient(135deg,#F3ECDA 0%,#EDE0C4 60%,#F3ECDA 100%);">
+
+  <!-- Warm ambience -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute bottom-0 left-0 w-[600px] h-[400px] rounded-full blur-3xl"
+         style="background:radial-gradient(ellipse,rgba(201,147,10,0.10) 0%,transparent 70%);"></div>
+    <div class="absolute top-0 right-0 w-[400px] h-[300px] rounded-full blur-3xl"
+         style="background:radial-gradient(ellipse,rgba(193,127,89,0.08) 0%,transparent 70%);"></div>
+  </div>
+
+  <!-- Ghost number -->
+  <div class="chapter-num absolute right-0 bottom-0 text-[#8B4A2B] pointer-events-none hidden lg:block"
+       style="font-size:clamp(10rem,28vw,38rem);opacity:0.05;line-height:1;font-family:'Cormorant Garamond',serif;font-weight:300;letter-spacing:-0.07em;">
+    04
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-8 sm:px-14">
+
+    <div class="mb-14 reveal">
+      <div class="chapter-badge mb-5" style="color:#8B4A2B;">Chapter IV · The Kitchen</div>
+      <h2 class="cinema-title-md" style="font-family:'Cormorant Garamond',serif;font-weight:300;color:#2B2018;">
+        What she made<br/>with these grains
+      </h2>
+      <p class="narrator mt-4 max-w-xl" style="color:#6B2737;">
+        "Ragi mudde at dawn. Jowar bhakri at noon. Bajra khichdi on winter nights. Every meal a medicine. Every recipe a memory."
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+      {recipes.map((r, i) => (
+        <a href={`/cooking/${r.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`}
+           class="recipe-card group rounded-2xl overflow-hidden reveal bg-white/70"
+           style={`border:1px solid ${r.color}30;transition-delay:${i*0.08}s;`}>
+          <div style={`height:3px;background:linear-gradient(to right,${r.color},transparent);`}></div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[10px] uppercase tracking-widest font-bold" style={`color:${r.color}`}>
+                {r.millet}
+              </span>
+              <span class={`text-[9px] font-bold px-2 py-0.5 rounded-full ${r.veg ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                {r.veg ? '● VEG' : '● NON-VEG'}
+              </span>
+            </div>
+            <h3 class="font-display font-light text-[#2B2018] mb-3 group-hover:text-[#8B4A2B] transition-colors"
+                style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;line-height:1.2;">
+              {r.title}
+            </h3>
+            <div class="flex items-center justify-between text-[#6B5B45] text-xs">
+              <span>⏱ {r.time}</span>
+              <span class="group-hover:translate-x-1 transition-transform inline-block">See recipe →</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="reveal">
+      <a href="/cooking" class="inline-flex items-center gap-2 border border-[#8B4A2B]/30 text-[#8B4A2B] text-sm font-medium px-7 py-3 rounded-full hover:bg-[#8B4A2B]/10 transition-colors">
+        Browse all recipes
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CHAPTER 5 — THE PULL QUOTE
+     PM Modi, Global Millets Conference
+════════════════════════════════════════════════════════ -->
+<section class="bg-[#F3ECDA] py-24 relative overflow-hidden">
+  <div class="absolute inset-0 opacity-30"
+       style="background:radial-gradient(ellipse at 50% 50%,rgba(201,147,10,0.08) 0%,transparent 60%);"></div>
+  <div class="relative max-w-4xl mx-auto px-8 sm:px-14 reveal">
+    <div class="chapter-badge mb-8" style="color:#C17F59;">Voice of India</div>
+    <blockquote class="pull-quote">
+      "Shree Anna means a door to prosperity for small farmers, the cornerstone of
+      nutrition for crores of countrymen, welfare of the tribal society — more crop yield
+      with less water, chemical-free farming."
+    </blockquote>
+    <p class="mt-6 text-[#6B5B45] text-sm font-medium pl-8">
+      — Prime Minister Narendra Modi · Global Millets Conference, New Delhi, 2023
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CHAPTER 6 — GOVERNMENT & KNOWLEDGE
+     Light section — schemes + blog teasers
+════════════════════════════════════════════════════════ -->
+<section class="bg-[#F3ECDA] py-24">
+  <div class="max-w-7xl mx-auto px-8 sm:px-14">
+
+    <div class="grid lg:grid-cols-2 gap-16">
+
+      <!-- Government schemes -->
+      <div>
+        <div class="chapter-badge mb-5" style="color:#C17F59;">Government of India</div>
+        <h2 class="font-display leading-tight mb-8 reveal"
+            style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.5rem,6vw,5rem);letter-spacing:-0.02em;line-height:0.95;color:#2B2018;">
+          ₹8,000+Cr<br/>in Schemes
+        </h2>
+        <div class="space-y-4 mb-8">
+          {[
+            { amount: '₹8,500 Cr', scheme: 'PM RKVY',  desc: 'Millet crop diversification 2025–26' },
+            { amount: '₹2,000 Cr', scheme: 'PM-FME',   desc: 'Micro food processing enterprises'  },
+            { amount: '₹750 Cr',   scheme: 'AgriSure', desc: 'Agri startup fund'                  },
+          ].map(({ amount, scheme, desc }, i) => (
+            <div class={`reveal flex items-center gap-5 p-5 rounded-xl border border-[#DDD0B8] bg-white/60`}
+                 style={`transition-delay:${i*0.1}s;`}>
+              <div>
+                <div class="font-display text-2xl font-light text-[#8B4A2B]"
+                     style="font-family:'Cormorant Garamond',serif;">{amount}</div>
+                <div class="text-[10px] uppercase tracking-widest text-[#6B5B45] font-semibold">{scheme}</div>
+              </div>
+              <div class="text-sm text-[#6B5B45] border-l border-[#DDD0B8] pl-5">{desc}</div>
+            </div>
+          ))}
+        </div>
+        <a href="/government"
+           class="inline-flex items-center gap-2 bg-[#8B4A2B] text-white text-sm font-semibold px-7 py-3 rounded-full hover:bg-[#6B2737] transition-colors reveal">
+          All schemes & how to apply →
+        </a>
+      </div>
+
+      <!-- Blog teasers -->
+      <div>
+        <div class="chapter-badge mb-5" style="color:#C17F59;">From the Archive</div>
+        <h2 class="font-display leading-tight mb-8 reveal"
+            style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.5rem,6vw,5rem);letter-spacing:-0.02em;line-height:0.95;color:#2B2018;">
+          The Stories<br/>Behind the Grain
+        </h2>
+        <div class="space-y-3 mb-8">
+          {[
+            { slug: 'green-revolution-and-millets', cat: 'History', title: "How the Green Revolution Nearly Destroyed India's Millet Culture" },
+            { slug: 'millet-kitchen-beginners-guide', cat: 'Cooking', title: "The Beginner's Guide to Cooking Millets — 7 Common Mistakes" },
+            { slug: 'dr-khadar-vali-siridhanya', cat: 'People', title: "Dr. Khadar Vali and the Siridhanya Movement" },
+          ].map(({ slug, cat, title }, i) => (
+            <a href={`/blog/${slug}`}
+               class={`reveal flex items-start gap-4 p-4 rounded-xl border border-[#DDD0B8] bg-white/60 hover:bg-white hover:border-[#C9930A]/40 transition-all group`}
+               style={`transition-delay:${i*0.1}s;`}>
+              <div class="shrink-0 w-10 h-10 rounded-full bg-[#8B4A2B] flex items-center justify-center text-xs text-white font-bold">
+                {String(i+1).padStart(2,'0')}
+              </div>
+              <div>
+                <div class="text-[10px] uppercase tracking-widest text-[#C17F59] font-semibold mb-1">{cat}</div>
+                <div class="text-sm font-medium text-[#2B2018] leading-snug group-hover:text-[#8B4A2B] transition-colors">{title}</div>
+              </div>
+            </a>
+          ))}
+        </div>
+        <a href="/blog" class="inline-flex items-center gap-2 border border-[#8B4A2B]/25 text-[#2B2018] text-sm font-medium px-7 py-3 rounded-full hover:bg-white/60 transition-colors reveal">
+          All articles →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CLOSING — Newsletter
+════════════════════════════════════════════════════════ -->
+<section class="relative py-28 overflow-hidden" style="background:linear-gradient(160deg,#EDE0C4 0%,#F3ECDA 100%);">
+
+  <div class="absolute inset-0 pointer-events-none"
+       style="background:radial-gradient(ellipse at 50% 100%,rgba(201,147,10,0.10) 0%,transparent 55%);"></div>
+
+  <div class="relative z-10 max-w-xl mx-auto px-8 text-center reveal">
+    <div class="chapter-badge justify-center mb-6" style="color:#8B4A2B;">Stay Connected</div>
+    <h2 class="cinema-title-sm text-[#2B2018] mb-4"
+        style="font-family:'Cormorant Garamond',serif;font-weight:300;">
+      The Shree Anna<br/>Letter
+    </h2>
+    <p class="narrator mb-10" style="font-size:1rem;color:#6B2737;">
+      "Recipes, research, government updates, and the stories of the people bringing millets back."
+    </p>
+    <form class="flex flex-col sm:flex-row gap-3" onsubmit="return false;">
+      <input
+        type="email"
+        placeholder="your@email.com"
+        class="flex-1 px-5 py-3.5 rounded-full border border-[#8B4A2B]/20 bg-white text-[#2B2018] placeholder-[#6B5B45]/50 text-sm focus:outline-none focus:ring-1 focus:ring-[#C9930A]"
+        required
+      />
+      <button
+        type="submit"
+        class="bg-[#C9930A] text-[#2B2018] font-bold text-sm px-8 py-3.5 rounded-full hover:bg-amber-400 transition-colors shrink-0"
+      >
+        Subscribe
+      </button>
+    </form>
+    <p class="text-[#6B5B45]/70 text-xs mt-4">Once a week. No spam. Unsubscribe any time.</p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     ALL SCRIPTS
+════════════════════════════════════════════════════════ -->
+<script>
+/* ── Sticky origin chapter ── */
+(function() {
+  const outer  = document.getElementById('origin-outer');
+  const scenes = document.querySelectorAll('.story-scene');
+  const dots   = document.querySelectorAll('.scene-dot');
+  const glow   = document.getElementById('scene-glow');
+  const glows  = [
+    'radial-gradient(ellipse at 15% 80%, rgba(201,147,10,0.14) 0%, transparent 50%)',
+    'radial-gradient(ellipse at 80% 20%, rgba(193,127,89,0.12) 0%, transparent 50%)',
+    'radial-gradient(ellipse at 50% 50%, rgba(26,122,122,0.10) 0%, transparent 50%)',
+  ];
+
+  let current = -1;
+
+  function setScene(idx) {
+    if (idx === current) return;
+    current = idx;
+    scenes.forEach((s, i) => s.classList.toggle('active', i === idx));
+    dots.forEach((d, i) => {
+      d.style.background = i === idx ? '#C9930A' : 'rgba(139,74,43,0.2)';
+      d.style.transform  = i === idx ? 'scale(1.4)' : 'scale(1)';
+    });
+    if (glow) glow.style.background = glows[idx] || glows[0];
+  }
+
+  setScene(0);
+
+  window.addEventListener('scroll', () => {
+    if (!outer) return;
+    const rect     = outer.getBoundingClientRect();
+    const total    = outer.offsetHeight - window.innerHeight;
+    const progress = Math.max(0, Math.min(1, -rect.top / total));
+    const idx      = Math.min(scenes.length - 1, Math.floor(progress * scenes.length));
+    setScene(idx);
+  }, { passive: true });
+})();
+
+/* ── Counter animation ── */
+(function() {
+  const counters = document.querySelectorAll('.counter[data-target]');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el     = e.target as HTMLElement;
+      const target = parseFloat(el.dataset.target || '0');
+      const suffix = el.dataset.suffix || '';
+      const dur    = 2200;
+      const start  = performance.now();
+      const isFloat = target % 1 !== 0;
+
+      function tick(now: number) {
+        const p = Math.min((now - start) / dur, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        const val  = isFloat ? (ease * target).toFixed(1) : Math.round(ease * target);
+        el.textContent = val + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      io.unobserve(el);
+    });
+  }, { threshold: 0.3 });
+
+  counters.forEach(c => io.observe(c));
+})();
+
+/* ── GI bar chart animation ── */
+(function() {
+  const bars = document.querySelectorAll('.gi-bar');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const bar = e.target as HTMLElement;
+      const w   = bar.dataset.width || '0%';
+      setTimeout(() => { bar.style.width = w; }, 100);
+      io.unobserve(bar);
+    });
+  }, { threshold: 0.2 });
+  bars.forEach(b => io.observe(b));
+})();
+
+/* ── Millet reel drag scroll ── */
+(function() {
+  const reel = document.getElementById('millet-reel');
+  if (!reel) return;
+  let isDown = false, startX = 0, scrollLeft = 0;
+
+  reel.addEventListener('mousedown', e => {
+    isDown = true;
+    startX = e.pageX - reel.offsetLeft;
+    scrollLeft = reel.scrollLeft;
+  });
+  reel.addEventListener('mouseleave', () => isDown = false);
+  reel.addEventListener('mouseup',    () => isDown = false);
+  reel.addEventListener('mousemove',  e => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x    = e.pageX - reel.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    reel.scrollLeft = scrollLeft - walk;
+  });
+})();
+</script>
+
+</BaseLayout>

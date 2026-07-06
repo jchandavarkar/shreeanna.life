@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const lastUpdated = 'July 6, 2026';
+---
+<BaseLayout
+  title="Disclaimer | shreeanna.life"
+  description="Disclaimer for shreeanna.life — content accuracy, medical/health information, and third-party sources."
+>
+  <div class="max-w-3xl mx-auto px-4 py-16">
+    <div class="text-center mb-12">
+      <p class="text-terracotta text-sm font-semibold uppercase tracking-widest mb-2">Legal</p>
+      <h1 class="text-4xl font-bold text-soil mb-3">Disclaimer</h1>
+      <p class="text-gray-500 text-sm">Last updated: {lastUpdated}</p>
+    </div>
+
+    <div class="prose prose-lg max-w-none">
+      <h2>Not medical advice</h2>
+      <p>
+        shreeanna.life provides general information about millets, nutrition, and health for
+        educational purposes only. Content on this site — including the pages under Health
+        (diabetes, PCOS, children's nutrition, and related topics) — is <strong>not medical
+        advice</strong> and is not a substitute for professional diagnosis, treatment, or advice
+        from a qualified physician, dietitian, or other healthcare provider. Always consult a
+        qualified healthcare professional before making changes to your diet, especially if you
+        have an existing medical condition, are pregnant or breastfeeding, or are making dietary
+        changes for a child.
+      </p>
+      <p>
+        We aim to distinguish between findings that are well-established in published research
+        and those that are preliminary or context-dependent, but nutrition science evolves, and
+        individual results vary. Nothing on this site should be read as a guarantee of any
+        specific health outcome.
+      </p>
+
+      <h2>Content accuracy</h2>
+      <p>
+        We make a reasonable effort to keep information — including nutrition figures, government
+        scheme details, export/trade statistics, and organizational descriptions — accurate and
+        up to date, citing sources such as IIMR Hyderabad, NIN Hyderabad, ICRISAT, FAO, and
+        government publications where possible. However, figures such as scheme budgets, export
+        values, and prices change over time, and we cannot guarantee that every figure on this
+        site reflects the most current official data at the time you read it. Where precision
+        matters for a decision (for example, applying for a government scheme, or an export/import
+        transaction), please verify current details directly with the relevant official source.
+      </p>
+
+      <h2>Third-party sources and links</h2>
+      <p>
+        This site links to and cites external organizations, research institutions, government
+        portals, and NGOs. We do not control the content of external sites, and inclusion of a
+        link or citation is not an endorsement of that organization's other activities, positions,
+        or any product or service they offer. External sites are governed by their own terms and
+        privacy practices.
+      </p>
+
+      <h2>No commercial endorsement</h2>
+      <p>
+        Mentions of brands, retailers, or products (for example, on the Where to Buy page) are
+        provided as general market information and do not constitute an endorsement, sponsorship,
+        or guarantee of quality, pricing, or availability. Prices and availability change and
+        should be verified with the seller directly.
+      </p>
+
+      <h2>Limitation of liability</h2>
+      <p>
+        To the fullest extent permitted by law, shreeanna.life and its operators are not liable
+        for any loss or damage arising from your use of, or reliance on, information published on
+        this site.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        If you believe something on this site is inaccurate or needs correction, please write to{' '}
+        <a href="mailto:hello@shreeanna.life">hello@shreeanna.life</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,57 @@
+---
+interface Props {
+  title: string;
+  millet: string;
+  time: string;
+  type: 'veg' | 'non-veg';
+  slug: string;
+  image?: string;
+  bg?: string;
+}
+
+const { title, millet, time, type, slug, image, bg = '#F5ECE0' } = Astro.props;
+
+const vegEmojis: Record<string, string> = {
+  'Finger Millet': '🤎', 'Sorghum': '🌾', 'Foxtail Millet': '🌿',
+  'Kodo Millet': '💜', 'Pearl Millet': '🌕', 'Browntop Millet': '⭐',
+  'Little Millet': '🌼', 'Barnyard Millet': '💚', 'Proso Millet': '💪',
+};
+const emoji = vegEmojis[millet] ?? '🍲';
+---
+
+<a href={`/cooking/${slug}`} class="recipe-card group block bg-white rounded-2xl overflow-hidden border border-[#E8DDD0]">
+
+  <!-- Image / illustration area -->
+  <div class="card-img relative h-40 overflow-hidden" style={`background: ${bg}`}>
+    {image
+      ? <img src={image} alt={title} class="w-full h-full object-cover transition-transform duration-500"/>
+      : <div class="card-placeholder w-full h-full flex items-center justify-center text-5xl select-none transition-transform duration-500">{emoji}</div>
+    }
+    <!-- Time badge -->
+    <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-[11px] font-semibold text-[#444] px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
+      <svg class="w-3 h-3 text-[#C17F59]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 6v6l3.5 3.5"/>
+      </svg>
+      {time}
+    </div>
+  </div>
+
+  <div class="p-4">
+    <!-- Veg / Non-veg indicator -->
+    <div class="flex items-center gap-2 mb-2.5">
+      <span class={`inline-flex items-center gap-1 text-[10px] font-bold tracking-wider px-2 py-0.5 rounded border ${
+        type === 'veg'
+          ? 'bg-green-50 text-green-700 border-green-200'
+          : 'bg-red-50   text-red-700   border-red-200'
+      }`}>
+        <span class={`w-1.5 h-1.5 rounded-full inline-block ${type === 'veg' ? 'bg-green-500' : 'bg-red-500'}`}></span>
+        {type === 'veg' ? 'VEG' : 'NON-VEG'}
+      </span>
+      <span class="text-[11px] text-[#6B6B6B]">{millet}</span>
+    </div>
+
+    <h3 class="font-bold text-sm leading-snug group-hover:text-[#C17F59] transition-colors" style="color: var(--soil)">
+      {title}
+    </h3>
+  </div>
+</a>

@@ -1,0 +1,119 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate?: Date | string;
+  image?: string;
+  category?: string;
+  frontmatter?: {
+    title: string;
+    description: string;
+    pubDate?: Date | string;
+    image?: string;
+    category?: string;
+  };
+}
+
+const fm          = Astro.props.frontmatter ?? {};
+const title       = Astro.props.title       ?? fm.title       ?? '';
+const description = Astro.props.description ?? fm.description ?? '';
+const category    = Astro.props.category    ?? fm.category;
+const image       = Astro.props.image       ?? fm.image;
+const rawDate     = Astro.props.pubDate     ?? fm.pubDate;
+const pubDate     = rawDate ? new Date(rawDate) : undefined;
+---
+<BaseLayout title={`${title} | Shree Anna`} description={description} image={image}>
+
+  <!-- Article hero -->
+  <div class="relative overflow-hidden" style="min-height: 42vh; background: linear-gradient(160deg, #F3ECDA 0%, #EDE0C4 100%);">
+
+    <!-- Subtle radial glow -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute bottom-0 left-1/4 w-[500px] h-[400px] rounded-full bg-[#C9930A]/10 blur-3xl"></div>
+    </div>
+
+    <!-- Ghost chapter number -->
+    <div class="chapter-num absolute right-6 top-4 text-[#8B4A2B] select-none pointer-events-none hidden md:block"
+         style="font-size: clamp(8rem,22vw,28rem); opacity:0.06; line-height:1; letter-spacing:-0.06em; font-family:'Cormorant Garamond',serif; font-weight:300;">
+      {category ? category.charAt(0) : 'S'}
+    </div>
+
+    <div class="relative z-10 max-w-3xl mx-auto px-6 sm:px-10 pt-20 pb-16 flex flex-col justify-end h-full">
+      {category && (
+        <div class="chapter-badge mb-6 reveal" style="color:#8B4A2B;">{category}</div>
+      )}
+      <h1 class="font-display text-[#2B2018] reveal reveal-delay-1"
+          style="font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(2.2rem,6vw,5rem); line-height:1.05; letter-spacing:-0.02em;">
+        {title}
+      </h1>
+      {pubDate && (
+        <time class="mt-5 text-xs tracking-widest uppercase text-[#8B4A2B]/80 font-medium reveal reveal-delay-2"
+              datetime={pubDate.toISOString()}>
+          {pubDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+        </time>
+      )}
+      {description && (
+        <p class="mt-4 font-display italic text-[#6B5B45] reveal reveal-delay-3"
+           style="font-family:'Cormorant Garamond',serif; font-size:clamp(1rem,2vw,1.4rem); font-weight:300; font-style:italic; line-height:1.5;">
+          {description}
+        </p>
+      )}
+    </div>
+  </div>
+
+  <!-- Reading progress bar -->
+  <div id="reading-progress"
+       style="position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(to right,#C9930A,#E8A84A);z-index:1001;transition:width 0.08s linear;"></div>
+
+  <!-- Article body -->
+  <article class="max-w-3xl mx-auto px-6 sm:px-10 py-16">
+    {image && (
+      <img src={image} alt={title}
+           class="w-full rounded-2xl mb-12 object-cover max-h-80 reveal" />
+    )}
+    <div class="prose prose-lg max-w-none
+                prose-headings:font-serif prose-headings:text-soil
+                prose-h2:text-3xl prose-h2:mt-14 prose-h2:mb-5
+                prose-h3:text-xl prose-h3:mt-10 prose-h3:mb-3
+                prose-p:text-[#2A1A08] prose-p:leading-[1.85]
+                prose-a:text-[#C17F59] prose-a:no-underline hover:prose-a:underline
+                prose-strong:text-soil
+                prose-blockquote:border-l-[#C9930A] prose-blockquote:font-display prose-blockquote:italic prose-blockquote:text-xl prose-blockquote:text-soil
+                prose-table:text-sm
+                prose-th:bg-soil prose-th:text-white prose-th:px-4 prose-th:py-2
+                prose-td:px-4 prose-td:py-2
+                prose-img:rounded-xl
+                prose-hr:border-[#DDD0B8]">
+      <slot />
+    </div>
+
+    <!-- Back link -->
+    <div class="mt-16 pt-8 border-t border-[#DDD0B8]">
+      <a href="javascript:history.back()"
+         class="inline-flex items-center gap-2 text-sm font-medium text-[#C17F59] hover:gap-4 transition-all">
+        <svg class="w-4 h-4 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+        </svg>
+        Go back
+      </a>
+    </div>
+  </article>
+
+</BaseLayout>
+
+<script>
+  const bar = document.getElementById('reading-progress');
+  if (bar) {
+    window.addEventListener('scroll', () => {
+      const article = document.querySelector('article');
+      if (!article) return;
+      const rect   = article.getBoundingClientRect();
+      const height = article.offsetHeight;
+      const read   = Math.max(0, -rect.top);
+      const pct    = Math.min(100, (read / height) * 100);
+      bar.style.width = pct + '%';
+    }, { passive: true });
+  }
+</script>

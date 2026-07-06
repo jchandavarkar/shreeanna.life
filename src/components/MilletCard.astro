@@ -1,0 +1,53 @@
+---
+interface Props {
+  name: string;
+  telugu: string;
+  kannada: string;
+  slug: string;
+  tagline: string;
+  color: string;
+  emoji: string;
+  gi?: number;
+  protein?: number;
+  fibre?: number;
+}
+
+const { name, telugu, kannada, slug, tagline, color, emoji, gi, protein, fibre } = Astro.props;
+---
+
+<a href={`/millets/${slug}`} class="millet-card group block bg-white rounded-2xl overflow-hidden border border-[#E8DDD0]">
+
+  <!-- Coloured top bar + emoji illustration area -->
+  <div class="relative h-28 flex items-center justify-center overflow-hidden"
+       style={`background: linear-gradient(135deg, ${color}22 0%, ${color}44 100%)`}>
+    <div class="text-6xl select-none transform group-hover:scale-110 transition-transform duration-500">{emoji}</div>
+    <!-- Subtle geometric accent -->
+    <div class="absolute -bottom-4 -right-4 w-20 h-20 rounded-full opacity-20"
+         style={`background: ${color}`}></div>
+    <div class="absolute top-3 right-3 w-2 h-2 rounded-full" style={`background: ${color}`}></div>
+  </div>
+
+  <div class="p-5">
+    <div class="mb-3">
+      <h3 class="text-lg font-bold leading-tight group-hover:text-[#C17F59] transition-colors" style="color: var(--soil)">{name}</h3>
+      <p class="text-[11px] text-[#6B6B6B] mt-0.5 tracking-wide">{telugu} · {kannada}</p>
+    </div>
+
+    <p class="text-[13px] text-[#444] leading-relaxed mb-4">{tagline}</p>
+
+    <!-- Nutrition chips -->
+    <div class="flex flex-wrap gap-1.5 mb-4">
+      {gi    && <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">GI {gi}</span>}
+      {protein && <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100">{protein}g protein</span>}
+      {fibre && <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-100">{fibre}g fibre</span>}
+    </div>
+
+    <!-- CTA -->
+    <div class="flex items-center gap-1 text-[12px] font-semibold text-[#C17F59] group-hover:gap-2 transition-all">
+      <span>Explore</span>
+      <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+      </svg>
+    </div>
+  </div>
+</a>

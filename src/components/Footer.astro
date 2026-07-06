@@ -1,0 +1,127 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="bg-[#EDE0C4] text-[#2B2018] relative overflow-hidden border-t border-[#DDD0B8]">
+
+  <!-- Subtle background glow -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-[#C9930A]/8 blur-3xl"></div>
+    <div class="absolute top-0 right-1/3 w-64 h-64 rounded-full bg-[#8B4A2B]/10 blur-3xl"></div>
+  </div>
+
+  <div class="relative z-10">
+
+    <!-- Top: big display brand + tagline -->
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 pt-20 pb-12 border-b border-[#DDD0B8]">
+      <div class="font-display text-[clamp(3rem,10vw,7rem)] font-light leading-none text-[#8B4A2B] tracking-tight mb-4">
+        Shree Anna
+      </div>
+      <p class="font-display italic text-[clamp(1rem,2.5vw,1.5rem)] font-light text-[#6B2737]/80 max-w-lg leading-relaxed">
+        "The grain that fed this civilisation for 8,000 years is not a trend. It is a homecoming."
+      </p>
+    </div>
+
+    <!-- Links grid -->
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 py-14 grid grid-cols-2 md:grid-cols-4 gap-10">
+
+      <!-- About -->
+      <div class="col-span-2 md:col-span-1">
+        <h4 class="text-[#8B4A2B]/80 font-semibold mb-4 text-[10px] uppercase tracking-[0.3em]">About</h4>
+        <ul class="space-y-2.5 text-sm text-[#6B5B45]">
+          <li><a href="/about"       class="hover:text-[#C9930A] transition-colors">Our Mission</a></li>
+          <li><a href="/blog"        class="hover:text-[#C9930A] transition-colors">The Blog</a></li>
+          <li><a href="/about#contact" class="hover:text-[#C9930A] transition-colors">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Millets -->
+      <div>
+        <h4 class="text-[#8B4A2B]/80 font-semibold mb-4 text-[10px] uppercase tracking-[0.3em]">The 9 Millets</h4>
+        <ul class="space-y-2.5 text-sm text-[#6B5B45]">
+          <li><a href="/millets/jowar"    class="hover:text-[#C9930A] transition-colors">Jowar</a></li>
+          <li><a href="/millets/bajra"    class="hover:text-[#C9930A] transition-colors">Bajra</a></li>
+          <li><a href="/millets/ragi"     class="hover:text-[#C9930A] transition-colors">Ragi</a></li>
+          <li><a href="/millets/foxtail"  class="hover:text-[#C9930A] transition-colors">Foxtail</a></li>
+          <li><a href="/millets/kodo"     class="hover:text-[#C9930A] transition-colors">Kodo</a></li>
+          <li><a href="/millets/barnyard" class="hover:text-[#C9930A] transition-colors">Barnyard</a></li>
+          <li><a href="/millets/browntop" class="hover:text-[#C9930A] transition-colors">Browntop</a></li>
+          <li><a href="/millets/little"   class="hover:text-[#C9930A] transition-colors">Little</a></li>
+          <li><a href="/millets/proso"    class="hover:text-[#C9930A] transition-colors">Proso</a></li>
+        </ul>
+      </div>
+
+      <!-- Grow & Make -->
+      <div>
+        <h4 class="text-[#8B4A2B]/80 font-semibold mb-4 text-[10px] uppercase tracking-[0.3em]">Grow & Make</h4>
+        <ul class="space-y-2.5 text-sm text-[#6B5B45]">
+          <li><a href="/farming"       class="hover:text-[#C9930A] transition-colors">Farming</a></li>
+          <li><a href="/processing"    class="hover:text-[#C9930A] transition-colors">Processing</a></li>
+          <li><a href="/manufacturing" class="hover:text-[#C9930A] transition-colors">Manufacturing & Value-Add</a></li>
+          <li><a href="/rd"            class="hover:text-[#C9930A] transition-colors">R&D</a></li>
+        </ul>
+      </div>
+
+      <!-- Health -->
+      <div>
+        <h4 class="text-[#8B4A2B]/80 font-semibold mb-4 text-[10px] uppercase tracking-[0.3em]">Health</h4>
+        <ul class="space-y-2.5 text-sm text-[#6B5B45]">
+          <li><a href="/health"           class="hover:text-[#C9930A] transition-colors">Overview</a></li>
+          <li><a href="/health/diabetes"  class="hover:text-[#C9930A] transition-colors">Diabetes</a></li>
+          <li><a href="/health/pcos"      class="hover:text-[#C9930A] transition-colors">PCOS</a></li>
+          <li><a href="/health/children"  class="hover:text-[#C9930A] transition-colors">Children</a></li>
+        </ul>
+        <h4 class="text-[#8B4A2B]/80 font-semibold mt-6 mb-4 text-[10px] uppercase tracking-[0.3em]">Knowledge</h4>
+        <ul class="space-y-2.5 text-sm text-[#6B5B45]">
+          <li><a href="/history" class="hover:text-[#C9930A] transition-colors">History</a></li>
+        </ul>
+      </div>
+
+      <!-- Buy, Trade & Policy -->
+      <div>
+        <h4 class="text-[#8B4A2B]/80 font-semibold mb-4 text-[10px] uppercase tracking-[0.3em]">Buy, Trade & Policy</h4>
+        <ul class="space-y-2.5 text-sm text-[#6B5B45]">
+          <li><a href="/buy"        class="hover:text-[#C9930A] transition-colors">Where to Buy</a></li>
+          <li><a href="/cooking"    class="hover:text-[#C9930A] transition-colors">Recipes</a></li>
+          <li><a href="/government" class="hover:text-[#C9930A] transition-colors">Govt Schemes</a></li>
+          <li><a href="/trade"      class="hover:text-[#C9930A] transition-colors">Export & Import</a></li>
+          <li><a href="/ngos"       class="hover:text-[#C9930A] transition-colors">NGOs & Organizations</a></li>
+        </ul>
+      </div>
+
+      <!-- Research -->
+      <div>
+        <h4 class="text-[#8B4A2B]/80 font-semibold mb-4 text-[10px] uppercase tracking-[0.3em]">Research Sources</h4>
+        <ul class="space-y-2.5 text-sm text-[#6B5B45]">
+          <li><a href="https://millets.res.in" target="_blank" rel="noopener" class="hover:text-[#C9930A] transition-colors">IIMR Hyderabad ↗</a></li>
+          <li><a href="https://nin.res.in"     target="_blank" rel="noopener" class="hover:text-[#C9930A] transition-colors">NIN Hyderabad ↗</a></li>
+          <li><a href="https://icrisat.org"    target="_blank" rel="noopener" class="hover:text-[#C9930A] transition-colors">ICRISAT ↗</a></li>
+          <li><a href="https://fao.org"        target="_blank" rel="noopener" class="hover:text-[#C9930A] transition-colors">FAO ↗</a></li>
+        </ul>
+        <div class="mt-6 p-3 rounded-xl border border-[#DDD0B8] text-[10px] text-[#6B5B45]/80 leading-relaxed">
+          All health claims based on published, peer-reviewed research. Not medical advice.
+        </div>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h4 class="text-[#8B4A2B]/80 font-semibold mb-4 text-[10px] uppercase tracking-[0.3em]">Legal</h4>
+        <ul class="space-y-2.5 text-sm text-[#6B5B45]">
+          <li><a href="/disclaimer"  class="hover:text-[#C9930A] transition-colors">Disclaimer</a></li>
+          <li><a href="/privacy"     class="hover:text-[#C9930A] transition-colors">Privacy Policy</a></li>
+          <li><a href="/terms"       class="hover:text-[#C9930A] transition-colors">Terms of Use</a></li>
+          <li><a href="/age-policy"  class="hover:text-[#C9930A] transition-colors">Age & Usage Policy</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-[#DDD0B8]">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#6B5B45]/80">
+        <span>© {year} shreeanna.life — India's Shree Anna knowledge home. Built in Hyderabad.</span>
+        <span class="font-display italic text-[#6B5B45]/60">Ancient grain. Modern life.</span>
+      </div>
+    </div>
+
+  </div>
+</footer>
