@@ -1,0 +1,80 @@
+---
+import MandprabhaLayout from '../../../layouts/MandprabhaLayout.astro';
+import { PHONE, PHONE_TEL, EMAIL, WEBSITE, whatsapp, mailto, address, faqs } from '../../../data/mandprabha';
+---
+<MandprabhaLayout
+  title="Contact AgroGems / Mandprabha FPC — Get a Wholesale Quote"
+  description="Contact AgroGems (Mandprabha Farmer Producer Company) for wholesale rajma, pulses, grains and jaggery orders. WhatsApp, call, or email — Shikhar Shinganapur, Satara, Maharashtra."
+>
+
+<section style="background:var(--ag-green-light);" class="py-20">
+  <div class="max-w-4xl mx-auto px-6 sm:px-14 text-center">
+    <div class="ag-badge mb-5">Get in Touch</div>
+    <h1 class="ag-display mb-5" style="font-size:clamp(2rem,5vw,3.5rem);color:var(--ag-green-dark);">Request a quote</h1>
+    <p class="max-w-xl mx-auto text-sm" style="color:var(--ag-muted);">
+      Tell us the product, the quantity, and where it needs to go. We typically respond with pricing and lead time within a
+      few business days.
+    </p>
+  </div>
+</section>
+
+<section class="py-20 px-6 sm:px-14 max-w-5xl mx-auto grid md:grid-cols-3 gap-6">
+  <a href={whatsapp('General product enquiry')} target="_blank" rel="noopener" class="ag-card p-8 text-center hover:shadow-lg transition-shadow">
+    <div class="w-12 h-12 rounded-full mx-auto mb-4 flex items-center justify-center" style="background:#25D366;">
+      <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.9.529 3.68 1.446 5.198L2 22l4.938-1.396A9.945 9.945 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.2c-1.63 0-3.148-.469-4.43-1.28l-.318-.196-3.29.93.887-3.234-.207-.331A8.18 8.18 0 013.8 12c0-4.53 3.67-8.2 8.2-8.2 4.53 0 8.2 3.67 8.2 8.2 0 4.53-3.67 8.2-8.2 8.2z"/><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+    </div>
+    <h3 class="font-semibold text-sm mb-1" style="color:var(--ag-ink);">WhatsApp</h3>
+    <p class="text-sm font-medium" style="color:var(--ag-green-dark);">{PHONE}</p>
+    <p class="text-xs mt-1" style="color:var(--ag-muted);">Fastest response</p>
+  </a>
+
+  <a href={`tel:${PHONE_TEL}`} class="ag-card p-8 text-center hover:shadow-lg transition-shadow">
+    <div class="w-12 h-12 rounded-full mx-auto mb-4 flex items-center justify-center" style="background:var(--ag-orange);">
+      <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h1.5a2.25 2.25 0 002.25-2.25v-1.372a1.5 1.5 0 00-1.152-1.459l-4.183-1.046a1.5 1.5 0 00-1.53.44l-.928.929a11.25 11.25 0 01-5.223-5.223l.929-.928a1.5 1.5 0 00.44-1.53L8.31 3.42a1.5 1.5 0 00-1.459-1.152H5.48A2.25 2.25 0 003.23 4.518V6.75z"/></svg>
+    </div>
+    <h3 class="font-semibold text-sm mb-1" style="color:var(--ag-ink);">Call / Director Sales</h3>
+    <p class="text-sm font-medium" style="color:var(--ag-green-dark);">Abhay Nilakhe · {PHONE}</p>
+    <p class="text-xs mt-1" style="color:var(--ag-muted);">Mon–Sat, business hours</p>
+  </a>
+
+  <a href={mailto('General product enquiry')} class="ag-card p-8 text-center hover:shadow-lg transition-shadow">
+    <div class="w-12 h-12 rounded-full mx-auto mb-4 flex items-center justify-center" style="background:var(--ag-green);">
+      <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+    </div>
+    <h3 class="font-semibold text-sm mb-1" style="color:var(--ag-ink);">Email</h3>
+    <p class="text-sm font-medium break-all" style="color:var(--ag-green-dark);">{EMAIL}</p>
+    <p class="text-xs mt-1" style="color:var(--ag-muted);">Spec sheets & price lists</p>
+  </a>
+</section>
+
+<section class="pb-24 px-6 sm:px-14 max-w-5xl mx-auto grid md:grid-cols-2 gap-10">
+  <div class="ag-card p-8">
+    <h3 class="font-semibold text-sm mb-4 uppercase tracking-wide" style="color:var(--ag-green-dark);">Registered Office</h3>
+    <p class="text-sm leading-relaxed mb-1" style="color:var(--ag-ink);">Mandprabha Farmer Producer Company Limited</p>
+    <p class="text-sm leading-relaxed" style="color:var(--ag-muted);">{address.line1}<br/>{address.line2}</p>
+    <a href={`https://www.google.com/maps?q=${address.lat},${address.lng}`} target="_blank" rel="noopener"
+       class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold" style="color:var(--ag-orange-dark);">
+      Open in Google Maps →
+    </a>
+  </div>
+  <div class="ag-card p-8">
+    <h3 class="font-semibold text-sm mb-4 uppercase tracking-wide" style="color:var(--ag-green-dark);">Trade Brand</h3>
+    <p class="text-sm leading-relaxed mb-1" style="color:var(--ag-ink);">AgroGems — Grown by Nature</p>
+    <p class="text-sm" style="color:var(--ag-muted);">Exporter & Importer of Beans, Grains & Pulses</p>
+    <p class="text-sm mt-3" style="color:var(--ag-muted);">Web: {WEBSITE}</p>
+  </div>
+</section>
+
+<section class="pb-24 px-6 sm:px-14 max-w-4xl mx-auto">
+  <h2 class="ag-display mb-8" style="font-size:clamp(1.5rem,3vw,2rem);color:var(--ag-green-dark);">Common questions</h2>
+  <div class="space-y-4">
+    {faqs.map(f => (
+      <div class="ag-card p-6">
+        <h3 class="font-semibold text-sm mb-2" style="color:var(--ag-ink);">{f.q}</h3>
+        <p class="text-sm leading-relaxed" style="color:var(--ag-muted);">{f.a}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+</MandprabhaLayout>

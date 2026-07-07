@@ -1,0 +1,155 @@
+---
+import MandprabhaLayout from '../../../layouts/MandprabhaLayout.astro';
+import { directors, buyers, facility, stats, solar } from '../../../data/mandprabha';
+---
+<MandprabhaLayout
+  title="About Us — Mandprabha Farmer Producer Company | AgroGems"
+  description="Mandprabha Farmer Producer Company: a 100% women-led FPC of 439 shareholders in Man Taluka, Satara — the story, the facility, and the women behind AgroGems."
+>
+
+<!-- HERO -->
+<section class="relative overflow-hidden" style="min-height:60svh;">
+  <img src="/images/mandprabha/facility-aerial.jpg" alt="Mandprabha FPC facility, aerial view" class="absolute inset-0 w-full h-full object-cover" />
+  <div class="absolute inset-0" style="background: linear-gradient(190deg, rgba(27,94,32,0.25) 0%, rgba(20,40,18,0.6) 60%, rgba(15,30,14,0.88) 100%);"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-14 h-full flex flex-col justify-end pt-28 pb-16" style="min-height:60svh;">
+    <div class="ag-badge mb-5 w-fit" style="background:rgba(255,255,255,0.15);color:white;">Our Story</div>
+    <h1 class="ag-display text-white" style="font-size:clamp(2.2rem,5.5vw,4.2rem);line-height:1.05;max-width:820px;">
+      From the rugged hills of Satara,<br/>led entirely by women
+    </h1>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="py-24 px-6 sm:px-14 max-w-4xl mx-auto">
+  <p class="text-base sm:text-lg leading-relaxed mb-6" style="color:var(--ag-ink);">
+    In the drought-prone heart of Man Taluka, Satara, resilience isn't just a word — it's the harvest. Mandprabha Farmer
+    Producer Company is more than a company; it is a movement of rural women turning the grit of the hills into some of
+    India's finest rajma, pulses and grains, sold under the AgroGems mark.
+  </p>
+  <p class="text-base leading-relaxed mb-6" style="color:var(--ag-muted);">
+    The company's entire director board is women. Of its 439 shareholders, 195 are women — and 188 of them (96.4%) hold
+    farmland titles in their own name, a rare marker of land-rights progress in rural Maharashtra. Backed by the Maharashtra
+    government's SMART Project (Balasaheb Thackeray Agri-Business & Rural Transformation, World Bank-supported), the
+    company runs its own warehousing, grading and quality-control infrastructure rather than selling raw, unsorted grain
+    at the farm gate.
+  </p>
+  <p class="text-base leading-relaxed mb-10" style="color:var(--ag-muted);">
+    Turnover nearly doubled in one year — from ₹3.48 crore (2023–24) to ₹6.90 crore (2024–25) — and average member profit
+    rose from ₹2,000–3,000 to ₹3,500–4,500 per season. The company itself has created 15 local jobs, keeping young workers
+    like Nilesh Bhosale from having to migrate to Mumbai for work.
+  </p>
+
+  <div class="flex flex-wrap gap-2">
+    {directors.map(d => <span class="text-xs px-3.5 py-2 rounded-full ag-card" style="color:var(--ag-ink);">{d} · Director</span>)}
+  </div>
+</section>
+
+<!-- STATS -->
+<section style="background:var(--ag-green-dark);" class="py-14">
+  <div class="max-w-7xl mx-auto px-6 sm:px-14 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-6">
+    {stats.map(s => (
+      <div class="text-center sm:text-left">
+        <div class="ag-display text-white text-2xl sm:text-3xl mb-1">{s.value}</div>
+        <div class="text-white/60 text-[11px] uppercase tracking-wide leading-tight">{s.label}</div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- SOLAR -->
+<section class="py-24 px-6 sm:px-14 max-w-7xl mx-auto">
+  <div class="grid lg:grid-cols-2 gap-14 items-center mb-14">
+    <div>
+      <div class="ag-badge mb-4">Powered by Solar</div>
+      <h2 class="ag-display mb-5" style="font-size:clamp(1.8rem,4vw,3rem);color:var(--ag-green-dark);">
+        {solar.capacity} rooftop solar, running the processing line
+      </h2>
+      <p class="text-sm leading-relaxed mb-6" style="color:var(--ag-muted);">
+        In {solar.commissioned.split(' ').slice(-2).join(' ')}, shreeanna.life helped Mandprabha FPC secure a grant from
+        <strong style="color:var(--ag-ink);">SELCO Foundation</strong> for a {solar.capacity} grid-connected rooftop solar
+        system — installed and maintained by <strong style="color:var(--ag-ink);">TechEdge Solar Power Energy (SPE) India
+        Pvt. Ltd.</strong>, Bengaluru. The system now powers the colour-sortex and cleaning &amp; grading lines directly off
+        sunlight, cutting the electricity cost baked into every kilogram of rajma we process.
+      </p>
+      <ul class="text-sm space-y-1.5 mb-8" style="color:var(--ag-muted);">
+        <li><strong style="color:var(--ag-ink);">System:</strong> {solar.type}, {solar.capacity} ({solar.inverterCapacity} inverter)</li>
+        <li><strong style="color:var(--ag-ink);">Panels:</strong> {solar.panels}</li>
+        <li><strong style="color:var(--ag-ink);">Inverter:</strong> {solar.inverter}</li>
+        <li><strong style="color:var(--ag-ink);">Structure:</strong> {solar.structure}</li>
+        <li><strong style="color:var(--ag-ink);">Commissioned:</strong> {solar.commissioned}</li>
+      </ul>
+      <div class="flex flex-wrap gap-4">
+        {solar.partners.map(p => (
+          <a href={p.url} target="_blank" rel="noopener" class="ag-card flex items-center gap-3 px-4 py-3 hover:shadow-md transition-shadow">
+            <img src={p.logo} alt={p.name} class="h-8 w-auto object-contain" />
+            <span class="text-xs leading-tight" style="color:var(--ag-muted);">
+              <span class="block font-semibold" style="color:var(--ag-ink);">{p.name}</span>
+              {p.role} ↗
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div class="ag-card overflow-hidden col-span-2">
+        <img src={solar.photos[0].img} alt={solar.photos[0].label} class="w-full h-64 object-cover" loading="lazy" />
+      </div>
+      {solar.photos.slice(1).map(p => (
+        <div class="ag-card overflow-hidden">
+          <img src={p.img} alt={p.label} class="w-full h-40 object-cover" loading="lazy" />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- FACILITY GALLERY -->
+<section class="py-24 px-6 sm:px-14 max-w-7xl mx-auto">
+  <div class="mb-12">
+    <div class="ag-badge mb-4">Our Facility</div>
+    <h2 class="ag-display" style="font-size:clamp(1.8rem,4vw,3rem);color:var(--ag-green-dark);">Shikhar Shinganapur, Satara</h2>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {facility.map(f => (
+      <div class="ag-card overflow-hidden">
+        <div class="h-52 overflow-hidden"><img src={f.img} alt={f.label} class="w-full h-full object-cover" loading="lazy" /></div>
+        <div class="p-5">
+          <h4 class="font-semibold text-sm mb-1" style="color:var(--ag-ink);">{f.label}</h4>
+          <p class="text-xs" style="color:var(--ag-muted);">{f.sub}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- BUYERS -->
+<section style="background:var(--ag-green-light);" class="py-20">
+  <div class="max-w-7xl mx-auto px-6 sm:px-14">
+    <p class="text-[11px] uppercase tracking-[0.2em] font-semibold mb-5" style="color:var(--ag-green-dark);">Already trusted by</p>
+    <div class="flex flex-wrap gap-3 mb-16">
+      {buyers.map(b => <span class="text-sm font-medium bg-white px-4 py-2 rounded-full border" style="color:var(--ag-ink);border-color:var(--ag-border);">{b}</span>)}
+    </div>
+
+    <div class="max-w-3xl">
+      <div class="ag-badge mb-6">In Their Words</div>
+      <blockquote class="text-lg sm:text-xl italic leading-relaxed mb-4 pl-6" style="border-left:3px solid var(--ag-orange);color:var(--ag-ink);">
+        "Company sthapan zhalyamule gavatil shetkaryana changli soy uplabdh zali aahe. Weighbridge gavat available zalyamule
+        vahtuk kharch kami zala."
+      </blockquote>
+      <p class="text-sm font-medium mb-10" style="color:var(--ag-muted);">— Priya Dombe, Director, Mandprabha FPC</p>
+
+      <blockquote class="text-lg sm:text-xl italic leading-relaxed mb-4 pl-6" style="border-left:3px solid var(--ag-orange);color:var(--ag-ink);">
+        "Agricultural value chains, when communities work together, benefit a large number of local stakeholders. It has
+        encouraged rural entrepreneurs to take up agri-business, and is proving beneficial for the economic development of
+        farmers in the region."
+      </blockquote>
+      <p class="text-sm font-medium" style="color:var(--ag-muted);">— Abhay Nilakhe, Director Sales, Mandprabha FPC</p>
+    </div>
+  </div>
+</section>
+
+<div class="py-16 text-center">
+  <a href="/mandprabhafpo/products/" class="ag-btn-primary inline-flex items-center gap-2 text-sm px-7 py-3.5 rounded-full">Explore our products →</a>
+</div>
+
+</MandprabhaLayout>

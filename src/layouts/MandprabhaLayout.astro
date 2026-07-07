@@ -1,0 +1,188 @@
+---
+import '../styles/global.css';
+import { PHONE, PHONE_TEL, whatsapp } from '../data/mandprabha';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  canonical?: string;
+}
+
+const {
+  title,
+  description,
+  image = '/images/mandprabha/facility-aerial.jpg',
+  canonical,
+} = Astro.props;
+
+const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+const path = Astro.url.pathname;
+
+const nav = [
+  { href: '/mandprabhafpo/',          label: 'Home' },
+  { href: '/mandprabhafpo/products/', label: 'Products' },
+  { href: '/mandprabhafpo/about/',    label: 'About Us' },
+  { href: '/mandprabhafpo/contact/',  label: 'Contact' },
+];
+const isActive = (href: string) => href === '/mandprabhafpo/' ? path === href : path.startsWith(href);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <meta property="og:type"        content="website" />
+    <meta property="og:url"         content={canonicalURL} />
+    <meta property="og:title"       content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image"       content={new URL(image, Astro.site).href} />
+    <meta property="og:site_name"   content="AgroGems — by Mandprabha FPC" />
+
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:title"       content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image"       content={new URL(image, Astro.site).href} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="min-h-screen flex flex-col ag-body">
+
+    <style is:global>
+      :root {
+        --ag-green-dark: #1B5E20;
+        --ag-green:       #3F9142;
+        --ag-green-mid:   #5CAE4C;
+        --ag-green-light: #EAF5E4;
+        --ag-orange:      #F5901F;
+        --ag-orange-dark: #E07A0E;
+        --ag-cream:       #FFFDF8;
+        --ag-ink:         #1F2A1C;
+        --ag-muted:       #5C6B58;
+        --ag-border:      #DCEBD6;
+      }
+      .ag-body { font-family: 'Inter', sans-serif; background: var(--ag-cream); color: var(--ag-ink); }
+      .ag-body h1, .ag-body h2, .ag-body h3, .ag-body h4 { font-family: 'Poppins', sans-serif; }
+      .ag-display { font-family: 'Poppins', sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+      .ag-btn-primary {
+        background: var(--ag-orange); color: white; font-weight: 600;
+        transition: background .2s ease, transform .2s ease;
+      }
+      .ag-btn-primary:hover { background: var(--ag-orange-dark); transform: translateY(-1px); }
+      .ag-btn-whatsapp {
+        background: #25D366; color: white; font-weight: 600;
+        transition: background .2s ease, transform .2s ease;
+      }
+      .ag-btn-whatsapp:hover { background: #1ebe57; transform: translateY(-1px); }
+      .ag-btn-outline {
+        border: 1.5px solid var(--ag-green); color: var(--ag-green-dark); font-weight: 600;
+        transition: background .2s ease;
+      }
+      .ag-btn-outline:hover { background: var(--ag-green-light); }
+      .ag-badge {
+        display: inline-flex; align-items: center; gap: .5rem;
+        font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 700;
+        color: var(--ag-green-dark); background: var(--ag-green-light);
+        padding: .35rem .9rem; border-radius: 999px;
+      }
+      .ag-nav-link { position: relative; font-weight: 500; transition: color .2s ease; }
+      .ag-nav-link.active, .ag-nav-link:hover { color: var(--ag-green-dark); }
+      .ag-nav-link.active::after {
+        content: ''; position: absolute; bottom: -6px; left: 0; right: 0; height: 2px;
+        background: var(--ag-orange); border-radius: 2px;
+      }
+      .ag-card { background: white; border: 1px solid var(--ag-border); border-radius: 1rem; }
+      .ag-reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.25,.46,.45,.94), transform .9s cubic-bezier(.25,.46,.45,.94); }
+      .ag-reveal.visible { opacity: 1; transform: none; }
+    </style>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b" style="border-color:var(--ag-border);">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-6">
+        <a href="/mandprabhafpo/" class="flex items-center gap-2.5 shrink-0">
+          <img src="/images/mandprabha/brand/agrogems-logo.png" alt="AgroGems — Grown by Nature" class="h-11 w-auto" />
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8">
+          {nav.map(item => (
+            <a href={item.href} class={`ag-nav-link text-sm ${isActive(item.href) ? 'active' : ''}`} style={`color:${isActive(item.href) ? 'var(--ag-green-dark)' : 'var(--ag-ink)'}`}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href={`tel:${PHONE_TEL}`} class="hidden sm:inline-block text-sm font-medium" style="color:var(--ag-muted);">{PHONE}</a>
+          <a href={whatsapp('General enquiry')} target="_blank" rel="noopener"
+             class="ag-btn-whatsapp inline-flex items-center gap-2 text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.9.529 3.68 1.446 5.198L2 22l4.938-1.396A9.945 9.945 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.2c-1.63 0-3.148-.469-4.43-1.28l-.318-.196-3.29.93.887-3.234-.207-.331A8.18 8.18 0 013.8 12c0-4.53 3.67-8.2 8.2-8.2 4.53 0 8.2 3.67 8.2 8.2 0 4.53-3.67 8.2-8.2 8.2z"/><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+            <span class="hidden sm:inline">WhatsApp Us</span>
+            <span class="sm:hidden">Chat</span>
+          </a>
+        </div>
+      </div>
+      <!-- Mobile nav -->
+      <nav class="md:hidden flex items-center gap-5 px-5 pb-3 overflow-x-auto">
+        {nav.map(item => (
+          <a href={item.href} class={`ag-nav-link text-xs whitespace-nowrap ${isActive(item.href) ? 'active' : ''}`} style={`color:${isActive(item.href) ? 'var(--ag-green-dark)' : 'var(--ag-muted)'}`}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer style="background:var(--ag-green-dark);" class="text-white">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div class="col-span-2">
+          <img src="/images/mandprabha/brand/agrogems-logo.png" alt="AgroGems" class="h-10 w-auto mb-4" style="filter:brightness(0) invert(1);" />
+          <p class="text-white/70 text-sm leading-relaxed max-w-sm mb-1">
+            Premium rajma, pulses & grains — grown by 439 women-led farmers of Mandprabha Farmer Producer Company, Satara, Maharashtra.
+          </p>
+          <p class="text-white/50 text-xs">Trading as AgroGems · {`www.agrogems.in`}</p>
+        </div>
+        <div>
+          <h4 class="text-[11px] uppercase tracking-[0.2em] text-white/60 font-semibold mb-4">Explore</h4>
+          <ul class="space-y-2.5 text-sm text-white/80">
+            {nav.map(item => <li><a href={item.href} class="hover:text-white transition-colors">{item.label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-[11px] uppercase tracking-[0.2em] text-white/60 font-semibold mb-4">Get in Touch</h4>
+          <ul class="space-y-2.5 text-sm text-white/80">
+            <li><a href={`tel:${PHONE_TEL}`} class="hover:text-white transition-colors">{PHONE}</a></li>
+            <li><a href={whatsapp('General enquiry')} target="_blank" rel="noopener" class="hover:text-white transition-colors">WhatsApp Us</a></li>
+            <li class="text-white/60 text-xs pt-1">Shikhar Shinganapur, Man Taluka,<br/>Satara, Maharashtra 415508</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/50">
+          <span>© {new Date().getFullYear()} AgroGems — a Mandprabha Farmer Producer Company brand.</span>
+          <a href="/" class="hover:text-white transition-colors">Part of the shreeanna.life family of farmer brands ↗</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const io = new IntersectionObserver(
+        entries => entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        }),
+        { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+      );
+      document.querySelectorAll('.ag-reveal').forEach(el => io.observe(el));
+    </script>
+  </body>
+</html>

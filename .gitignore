@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# raw source dumps (WhatsApp exports, docs) — not deployable assets, keep out of public repo
+/mandprabha/
