@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MilletCard from '../../components/MilletCard.astro';
+
+const millets = [
+  { name: 'Jowar (Sorghum)', telugu: 'జొన్న', kannada: 'ಜೋಳ', slug: 'jowar', tagline: 'The king of millets. Highest in antioxidants, heart-healthy, gluten-free.', color: '#C17F59', emoji: '🌾', gi: 62, protein: 10.4, fibre: 6.7 },
+  { name: 'Bajra (Pearl Millet)', telugu: 'సజ్జ', kannada: 'ಸಜ್ಜೆ', slug: 'bajra', tagline: "India's #1 grown millet. Iron, calcium, and magnesium powerhouse.", color: '#D4A017', emoji: '🌿', gi: 54, protein: 11.6, fibre: 1.3 },
+  { name: 'Ragi (Finger Millet)', telugu: 'రాగి', kannada: 'ರಾಗಿ', slug: 'ragi', tagline: '344mg calcium per 100g — more than milk. South India\'s superfood.', color: '#8B4513', emoji: '🤎', gi: 68, protein: 7.3, fibre: 3.6 },
+  { name: 'Foxtail Millet', telugu: 'కొర్రలు', kannada: 'ನವಣೆ', slug: 'foxtail', tagline: 'Cultivated for 8,000 years. Lowest GI for diabetes management.', color: '#6B8E23', emoji: '🌱', gi: 50, protein: 12.3, fibre: 8.0 },
+  { name: 'Kodo Millet', telugu: 'అరికె', kannada: 'ಹಾರಕ', slug: 'kodo', tagline: 'Mentioned in the Arthashastra. Highest folic acid and a healing grain.', color: '#9370DB', emoji: '💜', gi: 52, protein: 9.8, fibre: 5.2 },
+  { name: 'Barnyard Millet', telugu: 'ఊదలు', kannada: 'ಊದಲు', slug: 'barnyard', tagline: 'Used in Hindu fasts (Navratri/Ekadashi). Ultra-low calorie, high fibre.', color: '#20B2AA', emoji: '💚', gi: 50, protein: 11.0, fibre: 10.1 },
+  { name: 'Browntop Millet', telugu: 'అండుకొర్ర', kannada: 'ಕೊರಲೆ', slug: 'browntop', tagline: 'India\'s rarest grain. Highest fibre (12.5g). Native to the Deccan Plateau.', color: '#B8860B', emoji: '⭐', gi: 45, protein: 11.5, fibre: 12.5 },
+  { name: 'Little Millet', telugu: 'సామలు', kannada: 'ಸಾಮೆ', slug: 'little', tagline: 'Easiest 1:1 rice substitute. High iron, ideal for everyday cooking.', color: '#CD853F', emoji: '🌼', gi: 52, protein: 7.7, fibre: 7.6 },
+  { name: 'Proso Millet', telugu: 'వరిగ', kannada: 'ಬರಗು', slug: 'proso', tagline: 'Highest protein of all 9 millets (12.5g). Fastest-growing millet crop.', color: '#3CB371', emoji: '💪', gi: 71, protein: 12.5, fibre: 2.2 },
+];
+---
+<BaseLayout
+  title="The 9 Shree Anna Millets — Complete Guide | shreeanna.life"
+  description="Compare all 9 Shree Anna millets — Jowar, Bajra, Ragi, Foxtail, Kodo, Barnyard, Browntop, Little, and Proso. Nutrition, GI index, cooking guide, and health benefits."
+>
+  <div class="max-w-7xl mx-auto px-4 py-16">
+    <div class="text-center mb-12">
+      <p class="text-terracotta text-sm font-semibold uppercase tracking-widest mb-2">India's Ancient Grains</p>
+      <h1 class="text-5xl font-bold text-soil mb-4">The 9 Shree Anna Millets</h1>
+      <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+        From the Harappan civilisation to your plate. Each millet has a unique nutritional profile,
+        history, and culinary tradition. Explore all 9.
+      </p>
+    </div>
+
+    <!-- Quick compare table -->
+    <div class="overflow-x-auto mb-12">
+      <table class="w-full text-sm bg-white rounded-2xl border border-amber-100 overflow-hidden shadow-sm">
+        <thead class="bg-soil text-white">
+          <tr>
+            <th class="text-left px-4 py-3">Millet</th>
+            <th class="px-4 py-3">GI Index</th>
+            <th class="px-4 py-3">Protein (g/100g)</th>
+            <th class="px-4 py-3">Fibre (g/100g)</th>
+            <th class="px-4 py-3">Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-amber-50"><td class="px-4 py-3 font-medium">Jowar</td><td class="text-center px-4 py-3">62</td><td class="text-center px-4 py-3">10.4</td><td class="text-center px-4 py-3">6.7</td><td class="px-4 py-3 text-gray-500">Heart health, antioxidants</td></tr>
+          <tr class="border-t border-amber-50 bg-amber-50/30"><td class="px-4 py-3 font-medium">Bajra</td><td class="text-center px-4 py-3">54</td><td class="text-center px-4 py-3">11.6</td><td class="text-center px-4 py-3">1.3</td><td class="px-4 py-3 text-gray-500">Bone health, winter warmth</td></tr>
+          <tr class="border-t border-amber-50"><td class="px-4 py-3 font-medium">Ragi</td><td class="text-center px-4 py-3">68</td><td class="text-center px-4 py-3">7.3</td><td class="text-center px-4 py-3">3.6</td><td class="px-4 py-3 text-gray-500">Calcium, kids, bones</td></tr>
+          <tr class="border-t border-amber-50 bg-amber-50/30"><td class="px-4 py-3 font-medium">Foxtail</td><td class="text-center px-4 py-3">50</td><td class="text-center px-4 py-3">12.3</td><td class="text-center px-4 py-3">8.0</td><td class="px-4 py-3 text-gray-500">Diabetes, blood sugar</td></tr>
+          <tr class="border-t border-amber-50"><td class="px-4 py-3 font-medium">Kodo</td><td class="text-center px-4 py-3">52</td><td class="text-center px-4 py-3">9.8</td><td class="text-center px-4 py-3">5.2</td><td class="px-4 py-3 text-gray-500">Folic acid, liver health</td></tr>
+          <tr class="border-t border-amber-50 bg-amber-50/30"><td class="px-4 py-3 font-medium">Barnyard</td><td class="text-center px-4 py-3">50</td><td class="text-center px-4 py-3">11.0</td><td class="text-center px-4 py-3">10.1</td><td class="px-4 py-3 text-gray-500">Weight loss, fasting</td></tr>
+          <tr class="border-t border-amber-50"><td class="px-4 py-3 font-medium text-gold">⭐ Browntop</td><td class="text-center px-4 py-3 font-bold text-green-700">45</td><td class="text-center px-4 py-3">11.5</td><td class="text-center px-4 py-3 font-bold text-green-700">12.5</td><td class="px-4 py-3 text-gray-500">Gut health, premium diet</td></tr>
+          <tr class="border-t border-amber-50 bg-amber-50/30"><td class="px-4 py-3 font-medium">Little</td><td class="text-center px-4 py-3">52</td><td class="text-center px-4 py-3">7.7</td><td class="text-center px-4 py-3">7.6</td><td class="px-4 py-3 text-gray-500">Rice substitute, iron</td></tr>
+          <tr class="border-t border-amber-50"><td class="px-4 py-3 font-medium">Proso</td><td class="text-center px-4 py-3">71</td><td class="text-center px-4 py-3 font-bold text-green-700">12.5</td><td class="text-center px-4 py-3">2.2</td><td class="px-4 py-3 text-gray-500">Protein, muscle building</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {millets.map(m => <MilletCard {...m} />)}
+    </div>
+  </div>
+</BaseLayout>

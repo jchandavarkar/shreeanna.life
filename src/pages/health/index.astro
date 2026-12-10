@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const sections = [
+  {
+    href: '/health/diabetes',
+    title: 'Millets and Diabetes',
+    desc: 'GI index comparison, clinical evidence, best millets for blood sugar, and a practical meal plan for Type 2 diabetes management.',
+    stat: 'GI 45–62',
+    statLabel: 'vs rice at GI 73',
+    color: '#C17F59',
+  },
+  {
+    href: '/health/pcos',
+    title: 'Millets and PCOS',
+    desc: 'How millets address insulin resistance, zinc for hormonal balance, magnesium for ovarian function, and fibre for the gut-hormone axis.',
+    stat: '1 in 5',
+    statLabel: 'Indian women affected by PCOS',
+    color: '#9370DB',
+  },
+  {
+    href: '/health/children',
+    title: 'Millets for Children',
+    desc: 'Age-by-age guide from weaning to teenage. Ragi for calcium, bajra for iron, foxtail for protein. India\'s stunting crisis and the millet solution.',
+    stat: '344mg',
+    statLabel: 'calcium in ragi — 3× milk',
+    color: '#1A3D23',
+  },
+  {
+    href: '/millets/browntop',
+    title: 'Gut Health & Fibre',
+    desc: 'Browntop millet\'s 12.5g fibre, barnyard\'s 10.1g, foxtail\'s 8g — how millet fibre feeds the gut microbiome and reduces inflammation.',
+    stat: '12.5g',
+    statLabel: 'fibre in browntop per 100g',
+    color: '#B8860B',
+  },
+  {
+    href: '/millets/ragi',
+    title: 'Bone Health',
+    desc: 'Ragi\'s 344mg calcium versus milk\'s 120mg. Complete guide to building and maintaining bone density through millet-based nutrition.',
+    stat: '344mg',
+    statLabel: 'calcium — more than milk',
+    color: '#8B4513',
+  },
+  {
+    href: '/millets/bajra',
+    title: 'Anaemia & Iron',
+    desc: 'Bajra\'s 8mg iron, little millet\'s 9.3mg — the most practical plant-based iron sources in the Indian diet. Why bioavailability matters.',
+    stat: '8mg',
+    statLabel: 'iron in bajra — 44% RDA',
+    color: '#D4A017',
+  },
+];
+
+const nutritionFacts = [
+  { millet: 'Browntop', gi: 45, fibre: '12.5g', protein: '11.5g', key: 'Gut health, blood sugar' },
+  { millet: 'Foxtail', gi: 50, fibre: '8.0g', protein: '12.3g', key: 'Diabetes, liver, PCOS' },
+  { millet: 'Barnyard', gi: 50, fibre: '10.1g', protein: '11.0g', key: 'Weight loss, fasting' },
+  { millet: 'Bajra', gi: 54, fibre: '1.3g', protein: '11.6g', key: 'Iron, bones, heart' },
+  { millet: 'Jowar', gi: 62, fibre: '6.7g', protein: '10.4g', key: 'Heart, antioxidants' },
+  { millet: 'Ragi', gi: 68, fibre: '3.6g', protein: '7.3g', key: 'Calcium, bones, kids' },
+];
+---
+<BaseLayout
+  title="Millets and Health — Diabetes, PCOS, Bones, Iron, Children | shreeanna.life"
+  description="Complete health guides — millets for diabetes, PCOS, children, bone health, anaemia, and weight management. Evidence-based nutrition information on all 9 Shree Anna millets."
+>
+  <div class="max-w-7xl mx-auto px-4 py-16">
+
+    <div class="text-center mb-12">
+      <p class="text-terracotta text-sm font-semibold uppercase tracking-widest mb-2">Evidence-Based Nutrition</p>
+      <h1 class="text-5xl font-bold text-soil mb-4">Millets & Health</h1>
+      <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+        What the science actually says about millets and human health — honest, cited, and complete.
+        No overclaiming. No false promises.
+      </p>
+    </div>
+
+    <!-- Quick nutrition reference -->
+    <div class="overflow-x-auto mb-16">
+      <table class="w-full bg-white rounded-2xl border border-[#E8DDD0] overflow-hidden shadow-sm text-sm">
+        <thead class="bg-soil text-white">
+          <tr>
+            <th class="text-left px-5 py-3">Millet</th>
+            <th class="px-4 py-3">GI Index</th>
+            <th class="px-4 py-3">Fibre /100g</th>
+            <th class="px-4 py-3">Protein /100g</th>
+            <th class="text-left px-4 py-3">Best health use</th>
+          </tr>
+        </thead>
+        <tbody>
+          {nutritionFacts.map((r, i) => (
+            <tr class={`border-t border-[#F0EAE0] ${i % 2 === 1 ? 'bg-amber-50/30' : ''}`}>
+              <td class="px-5 py-3 font-semibold text-soil">{r.millet}</td>
+              <td class="text-center px-4 py-3">
+                <span class={`font-bold ${r.gi <= 55 ? 'text-green-700' : r.gi <= 69 ? 'text-amber-700' : 'text-red-600'}`}>{r.gi}</span>
+              </td>
+              <td class="text-center px-4 py-3 font-medium">{r.fibre}</td>
+              <td class="text-center px-4 py-3 font-medium">{r.protein}</td>
+              <td class="px-4 py-3 text-gray-500 text-xs">{r.key}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="text-xs text-gray-400 mt-2 text-center">GI: ≤55 = Low (green) · 56–69 = Medium (amber) · ≥70 = High (red). Source: NIN Hyderabad, IIMR.</p>
+    </div>
+
+    <!-- Health topic cards -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+      {sections.map(s => (
+        <a href={s.href} class="group block bg-white rounded-2xl border border-[#E8DDD0] p-7 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+          <div class="flex items-start justify-between mb-4">
+            <h2 class="font-bold text-xl text-soil group-hover:text-terracotta transition-colors leading-snug">{s.title}</h2>
+            <div class="text-right shrink-0 ml-4">
+              <div class="text-2xl font-bold" style={`color: ${s.color}`}>{s.stat}</div>
+              <div class="text-[10px] text-gray-400 leading-tight">{s.statLabel}</div>
+            </div>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">{s.desc}</p>
+          <span class="text-xs font-semibold text-terracotta group-hover:translate-x-1 transition-transform inline-block">Read the guide →</span>
+        </a>
+      ))}
+    </div>
+
+    <!-- Anti-nutrients honest section -->
+    <div class="bg-white border border-[#E8DDD0] rounded-2xl p-8 mb-12">
+      <h2 class="text-2xl font-bold text-soil mb-4">The Anti-Nutrients Question — The Honest Answer</h2>
+      <p class="text-gray-600 mb-4 leading-relaxed">
+        Millets contain <strong>phytic acid</strong> and <strong>tannins</strong> — compounds that can reduce mineral absorption.
+        This is real. But it is manageable through traditional cooking methods that South Indian cuisine has used for centuries.
+      </p>
+      <div class="grid md:grid-cols-3 gap-4">
+        {[
+          { method: 'Soaking', effect: 'Reduces phytic acid by 30–50%', how: 'Soak grain 4–8 hours before cooking' },
+          { method: 'Fermentation', effect: 'Reduces both phytic acid and tannins by up to 50%', how: 'Idli/dosa batter, ambali, kambu koozhu' },
+          { method: 'Sprouting', effect: 'Activates phytase enzyme; breaks down phytic acid most effectively', how: 'Sprout 24–36 hrs before drying and grinding (ragi malt)' },
+        ].map(({ method, effect, how }) => (
+          <div class="bg-amber-50 rounded-xl p-4">
+            <h3 class="font-bold text-soil mb-1">{method}</h3>
+            <p class="text-xs text-gray-600 mb-2">{effect}</p>
+            <p class="text-xs text-terracotta font-medium">{how}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="bg-[#F0E9DF] rounded-2xl p-6 text-sm text-gray-600 leading-relaxed">
+      <strong class="text-soil">A note on our approach:</strong> All health information on shreeanna.life is based on published research and clinical evidence. We cite our sources and distinguish between well-established findings, promising research, and unproven claims. Millets are nutritious food — not medicine. For diabetes, PCOS, or any health condition, work with your doctor or registered dietitian alongside dietary changes.
+    </div>
+
+  </div>
+</BaseLayout>

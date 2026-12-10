@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RecipeCard from '../../components/RecipeCard.astro';
+
+const vegRecipes = [
+  { title: 'Ragi Dosa', millet: 'Finger Millet', time: '20 min', type: 'veg' as const, slug: 'ragi-dosa', image: '/images/recipes/ragi-dosa.jpg' },
+  { title: 'Jowar Bhakri', millet: 'Sorghum', time: '15 min', type: 'veg' as const, slug: 'jowar-bhakri', image: '/images/recipes/jowar-bhakri.jpg' },
+  { title: 'Foxtail Biryani', millet: 'Foxtail Millet', time: '45 min', type: 'veg' as const, slug: 'foxtail-biryani', image: '/images/recipes/foxtail-biryani.jpg' },
+  { title: 'Kodo Upma', millet: 'Kodo Millet', time: '15 min', type: 'veg' as const, slug: 'kodo-upma', image: '/images/recipes/kodo-upma.jpg' },
+  { title: 'Bajra Roti', millet: 'Pearl Millet', time: '20 min', type: 'veg' as const, slug: 'bajra-roti', image: '/images/recipes/bajra-roti.jpg' },
+  { title: 'Browntop Kheer', millet: 'Browntop Millet', time: '25 min', type: 'veg' as const, slug: 'browntop-kheer' },
+  { title: 'Little Millet Sambar Rice', millet: 'Little Millet', time: '30 min', type: 'veg' as const, slug: 'little-millet-sambar-rice' },
+  { title: 'Barnyard Millet Salad', millet: 'Barnyard Millet', time: '15 min', type: 'veg' as const, slug: 'barnyard-salad-bowl' },
+  { title: 'Ragi Mudde', millet: 'Finger Millet', time: '15 min', type: 'veg' as const, slug: 'ragi-mudde' },
+];
+
+const nonVegRecipes = [
+  { title: 'Ragi Mudde + Gongura Mutton', millet: 'Finger Millet', time: '35 min', type: 'non-veg' as const, slug: 'ragi-mudde-gongura-mutton', image: '/images/recipes/ragi-mudde-gongura.jpg' },
+  { title: 'Bajra Chicken Khichdi', millet: 'Pearl Millet', time: '40 min', type: 'non-veg' as const, slug: 'bajra-chicken-khichdi', image: '/images/recipes/bajra-khichdi.jpg' },
+  { title: 'Jowar Mutton Roti Wrap', millet: 'Sorghum', time: '30 min', type: 'non-veg' as const, slug: 'jowar-mutton-wrap' },
+  { title: 'Foxtail Fish Curry Rice', millet: 'Foxtail Millet', time: '40 min', type: 'non-veg' as const, slug: 'foxtail-fish-curry' },
+  { title: 'Kodo Keema Bowl', millet: 'Kodo Millet', time: '30 min', type: 'non-veg' as const, slug: 'kodo-keema-bowl' },
+  { title: 'Browntop Biryani with Chicken', millet: 'Browntop Millet', time: '55 min', type: 'non-veg' as const, slug: 'browntop-chicken-biryani' },
+];
+---
+<BaseLayout
+  title="Millet Recipes — Veg & Non-Veg Shree Anna Cooking | shreeanna.life"
+  description="100+ millet recipes — zero rice, zero wheat. Veg and Non-Veg dishes using all 9 Shree Anna millets. Traditional Indian cooking with ragi, jowar, bajra, foxtail, browntop and more."
+>
+  <div class="max-w-7xl mx-auto px-4 py-16">
+    <div class="text-center mb-12">
+      <p class="text-terracotta text-sm font-semibold uppercase tracking-widest mb-2">Zero Rice · Zero Wheat</p>
+      <h1 class="text-5xl font-bold text-soil mb-4">Shree Anna Recipes</h1>
+      <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+        Every recipe on this page uses millets — no rice, no wheat.
+        Traditional Indian dishes reimagined with the 9 Shree Anna grains.
+      </p>
+    </div>
+
+    <!-- Substitution guide -->
+    <div class="bg-white rounded-2xl border border-amber-100 p-6 mb-12 shadow-sm">
+      <h2 class="text-xl font-bold text-soil mb-4">Quick substitution guide</h2>
+      <div class="grid md:grid-cols-3 gap-4 text-sm">
+        <div><strong>Replace rice</strong> → Little Millet or Foxtail (1:1 ratio, use 2.5 cups water per 1 cup millet)</div>
+        <div><strong>Replace wheat roti</strong> → Jowar flour (Bhakri style) or Bajra flour</div>
+        <div><strong>Replace maida</strong> → Ragi flour for dosa/idli; Jowar flour for flat breads</div>
+      </div>
+    </div>
+
+    <h2 class="text-3xl font-bold text-soil mb-6">Vegetarian Recipes</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+      {vegRecipes.map(r => <RecipeCard {...r} />)}
+    </div>
+
+    <h2 class="text-3xl font-bold text-soil mb-6">Non-Vegetarian Recipes</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+      {nonVegRecipes.map(r => <RecipeCard {...r} />)}
+    </div>
+  </div>
+</BaseLayout>

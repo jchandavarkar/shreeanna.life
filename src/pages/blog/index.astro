@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const articles = [
+  {
+    slug: 'green-revolution-and-millets',
+    title: 'How the Green Revolution Nearly Destroyed India\'s Millet Culture — and Why It\'s Coming Back',
+    excerpt: 'Before 1965, millets made up 40% of India\'s grain production. Within 30 years, that share collapsed. The story of what happened and why it is now reversing.',
+    category: 'History',
+    date: '2025-05-01',
+    readTime: '12 min',
+  },
+  {
+    slug: 'dr-khadar-vali-siridhanya',
+    title: 'Dr. Khadar Vali and the Siridhanya Movement — The Millets Man of India',
+    excerpt: 'For 30 years, one scientist in Karnataka has been documenting what millets do to the human body. His work is transforming how doctors and patients think about food as medicine.',
+    category: 'People',
+    date: '2025-04-20',
+    readTime: '10 min',
+  },
+  {
+    slug: 'iimr-hyderabad-centre-of-excellence',
+    title: 'Inside IIMR Hyderabad — The Global Centre of Excellence for Millets',
+    excerpt: 'The Indian Institute of Millets Research in Hyderabad has 48 scientists and 17 disciplines. Here is what they are working on and why it matters for your plate.',
+    category: 'Science',
+    date: '2025-04-10',
+    readTime: '8 min',
+  },
+  {
+    slug: 'millet-kitchen-beginners-guide',
+    title: 'The Complete Beginner\'s Guide to Cooking Millets — 7 Common Mistakes and How to Avoid Them',
+    excerpt: 'Why does my jowar bhakri crack? Why is my ragi mudde lumpy? Why does foxtail smell different? Every beginner question answered.',
+    category: 'Cooking',
+    date: '2025-03-28',
+    readTime: '15 min',
+  },
+  {
+    slug: 'browntop-millet-rarest-grain',
+    title: 'Browntop Millet — India\'s Rarest Grain Is Finally Getting the Attention It Deserves',
+    excerpt: 'GI 45. 12.5g fibre. Domesticated in the Deccan 4,800 years ago. Browntop millet nearly disappeared. Now it\'s becoming the grain of choice for India\'s health-conscious urban consumers.',
+    category: 'Millets',
+    date: '2025-03-15',
+    readTime: '10 min',
+  },
+  {
+    slug: 'shree-anna-government-schemes-2025',
+    title: 'All Shree Anna Government Schemes Explained — Who Gets What in 2025',
+    excerpt: '₹8,000+ crore allocated. But most farmers and entrepreneurs don\'t know what they are eligible for. This is the complete plain-language breakdown.',
+    category: 'Government',
+    date: '2025-02-15',
+    readTime: '14 min',
+  },
+  {
+    slug: 'millet-farming-economics',
+    title: 'Can a Millet Farm in India Be Profitable? The Real Numbers',
+    excerpt: 'Input costs, yield data, market prices, and the difference between selling at Rythu Bazaar versus directly to urban health food buyers. What the numbers actually say.',
+    category: 'Farming',
+    date: '2025-02-01',
+    readTime: '11 min',
+  },
+];
+
+const categories = ['All', 'History', 'Science', 'Cooking', 'Millets', 'Health', 'Farming', 'Government', 'People'];
+---
+<BaseLayout
+  title="Shree Anna Blog — Millet Research, History, Recipes & Policy | shreeanna.life"
+  description="In-depth articles on Shree Anna millets — history, science, cooking, government schemes, farming economics, and the revival of India's ancient grains."
+>
+  <div class="max-w-7xl mx-auto px-4 py-16">
+
+    <div class="text-center mb-12">
+      <p class="text-terracotta text-sm font-semibold uppercase tracking-widest mb-2">Deep Dives</p>
+      <h1 class="text-5xl font-bold text-soil mb-4">The Shree Anna Blog</h1>
+      <p class="text-gray-600 max-w-2xl mx-auto">
+        Long-form articles on millets — the history, the science, the policy, and the people bringing Shree Anna back to India's plates.
+      </p>
+    </div>
+
+    <!-- Category filter -->
+    <div class="flex flex-wrap gap-2 justify-center mb-12">
+      {categories.map(c => (
+        <button class="text-sm px-4 py-1.5 rounded-full border border-[#E8DDD0] bg-white text-[#6B6B6B] hover:bg-soil hover:text-white hover:border-soil transition-colors">
+          {c}
+        </button>
+      ))}
+    </div>
+
+    <!-- Articles grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {articles.map((a, i) => (
+        <a href={`/blog/${a.slug}`} class="group block bg-white rounded-2xl overflow-hidden border border-[#E8DDD0] hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+          <div class="h-1.5" style={`background: ${['#C17F59','#1A3D23','#C9930A','#6B8E23','#9370DB','#20B2AA','#C17F59','#D4A017'][i % 8]}`}></div>
+          <div class="p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta">{a.category}</span>
+              <span class="text-xs text-gray-400">{a.readTime} read</span>
+            </div>
+            <h2 class="font-bold text-soil text-lg leading-snug mb-3 group-hover:text-terracotta transition-colors">{a.title}</h2>
+            <p class="text-sm text-gray-600 leading-relaxed mb-4">{a.excerpt}</p>
+            <div class="flex items-center justify-between">
+              <time class="text-xs text-gray-400" datetime={a.date}>
+                {new Date(a.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+              </time>
+              <span class="text-xs font-semibold text-terracotta group-hover:translate-x-1 transition-transform inline-block">Read →</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+  </div>
+</BaseLayout>

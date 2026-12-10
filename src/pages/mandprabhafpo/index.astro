@@ -1,0 +1,156 @@
+---
+import MandprabhaLayout from '../../layouts/MandprabhaLayout.astro';
+import { PHONE, PHONE_TEL, whatsapp, mailto, stats, buyers, facility } from '../../data/mandprabha';
+
+const productTeasers = [
+  { href: '/mandprabhafpo/products/#rajma',  title: 'Satara Signature Rajma', sub: '8 kidney bean varieties', color: '#7A1F1F', emoji: '🫘' },
+  { href: '/mandprabhafpo/products/#pulses', title: 'Pulses',                  sub: 'Chana, Moong, Udid, Chavli, Hulga', color: '#5C8A3A', emoji: '🌱' },
+  { href: '/mandprabhafpo/products/#grains', title: 'Local Grains',           sub: 'Jowar, Bajra, Ragi, Maize', color: '#B8860B', emoji: '🌾' },
+  { href: '/mandprabhafpo/products/#value-added', title: 'Jaggery & Turmeric', sub: 'Powder, granules, block & finger', color: '#B5651D', emoji: '🍯' },
+];
+---
+<MandprabhaLayout
+  title="AgroGems — Grown by Nature | Satara Signature Rajma & Pulses"
+  description="AgroGems, the trade brand of Mandprabha Farmer Producer Company — a 100% women-led FPC in Satara, Maharashtra. Wholesale rajma, pulses, grains & jaggery direct from the farm."
+  image="/images/mandprabha/facility-aerial.jpg"
+>
+
+<!-- JSON-LD -->
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "AgroGems (Mandprabha Farmer Producer Company Limited)",
+  "alternateName": "Mandprabha FPC",
+  "description": "100% women-owned Farmer Producer Company in Satara, Maharashtra, trading as AgroGems — supplying wholesale rajma (kidney beans), pulses, grains and jaggery.",
+  "url": "https://shreeanna.life/mandprabhafpo/",
+  "telephone": PHONE_TEL,
+  "image": "https://shreeanna.life/images/mandprabha/facility-aerial.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Gat No. 74/1, 74/2, Guptling Road, Shikhar Shinganapur",
+    "addressLocality": "Man Taluka",
+    "addressRegion": "Satara, Maharashtra",
+    "postalCode": "415508",
+    "addressCountry": "IN"
+  }
+})} />
+
+<!-- HERO -->
+<section class="relative overflow-hidden" style="min-height:90svh;">
+  <img src="/images/mandprabha/facility-aerial.jpg" alt="AgroGems / Mandprabha FPC facility, aerial view, Shikhar Shinganapur, Satara" class="absolute inset-0 w-full h-full object-cover" />
+  <div class="absolute inset-0" style="background: linear-gradient(190deg, rgba(27,94,32,0.15) 0%, rgba(20,40,18,0.55) 55%, rgba(15,30,14,0.85) 100%);"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-14 h-full flex flex-col justify-end pt-32 pb-20 sm:pb-28" style="min-height:90svh;">
+    <div class="ag-badge mb-6 w-fit" style="background:rgba(255,255,255,0.15);color:white;">100% Women-Owned FPC · Satara, Maharashtra</div>
+    <h1 class="ag-display text-white mb-5" style="font-size:clamp(2.6rem,7vw,5.5rem);line-height:1.02;max-width:820px;">
+      Grown by Nature.<br/>Grown by Women.
+    </h1>
+    <p class="text-white/85 mb-9 max-w-xl text-base sm:text-lg leading-relaxed">
+      AgroGems is the trade mark of Mandprabha Farmer Producer Company — 439 shareholders, 195 of them women,
+      growing Satara's signature rajma, pulses and grains in the drought-hill soil of Man Taluka.
+    </p>
+    <div class="flex flex-wrap gap-4">
+      <a href={whatsapp('General product enquiry')} target="_blank" rel="noopener" class="ag-btn-whatsapp inline-flex items-center gap-2.5 text-sm px-7 py-3.5 rounded-full">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.9.529 3.68 1.446 5.198L2 22l4.938-1.396A9.945 9.945 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.2c-1.63 0-3.148-.469-4.43-1.28l-.318-.196-3.29.93.887-3.234-.207-.331A8.18 8.18 0 013.8 12c0-4.53 3.67-8.2 8.2-8.2 4.53 0 8.2 3.67 8.2 8.2 0 4.53-3.67 8.2-8.2 8.2z"/><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+        WhatsApp {PHONE}
+      </a>
+      <a href="/mandprabhafpo/products/" class="ag-btn-primary inline-flex items-center gap-2 text-sm px-7 py-3.5 rounded-full">
+        Explore Products
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section style="background:var(--ag-green-dark);" class="py-10">
+  <div class="max-w-7xl mx-auto px-6 sm:px-14 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-6">
+    {stats.map(s => (
+      <div class="text-center sm:text-left">
+        <div class="ag-display text-white text-2xl sm:text-3xl mb-1">{s.value}</div>
+        <div class="text-white/60 text-[11px] uppercase tracking-wide leading-tight">{s.label}</div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- PRODUCT TEASERS -->
+<section class="py-24 px-6 sm:px-14 max-w-7xl mx-auto">
+  <div class="ag-reveal mb-12 max-w-xl">
+    <div class="ag-badge mb-4">What We Grow</div>
+    <h2 class="ag-display mb-4" style="font-size:clamp(1.8rem,4vw,3rem);color:var(--ag-green-dark);">A full harvest, wholesale-ready</h2>
+    <p class="text-sm" style="color:var(--ag-muted);">Eight rajma varieties, everyday pulses, local grains, and farm-fresh jaggery & turmeric — all processed on-site and ready for bulk order.</p>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    {productTeasers.map((p, i) => (
+      <a href={p.href} class="ag-card ag-reveal p-7 hover:shadow-lg transition-shadow block" style={`transition-delay:${i*0.08}s;`}>
+        <div class="text-3xl mb-4">{p.emoji}</div>
+        <h3 class="font-semibold mb-1.5" style="color:var(--ag-ink);">{p.title}</h3>
+        <p class="text-xs mb-5" style="color:var(--ag-muted);">{p.sub}</p>
+        <span class="text-xs font-semibold inline-flex items-center gap-1" style={`color:${p.color}`}>See varieties →</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<!-- FACILITY / TRUST -->
+<section style="background:var(--ag-green-light);" class="py-24">
+  <div class="max-w-7xl mx-auto px-6 sm:px-14">
+    <div class="ag-reveal mb-12 flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-xl">
+        <div class="ag-badge mb-4">Built to Fulfil Bulk Orders</div>
+        <h2 class="ag-display" style="font-size:clamp(1.8rem,4vw,3rem);color:var(--ag-green-dark);">Processing capacity you can order against</h2>
+      </div>
+      <a href="/mandprabhafpo/about/" class="ag-btn-outline text-sm px-6 py-2.5 rounded-full">Our full story →</a>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
+      {facility.slice(0,3).map((f, i) => (
+        <div class="ag-card ag-reveal overflow-hidden" style={`transition-delay:${i*0.08}s;`}>
+          <div class="h-48 overflow-hidden"><img src={f.img} alt={f.label} class="w-full h-full object-cover" loading="lazy" /></div>
+          <div class="p-5">
+            <h4 class="font-semibold text-sm mb-1" style="color:var(--ag-ink);">{f.label}</h4>
+            <p class="text-xs" style="color:var(--ag-muted);">{f.sub}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="ag-reveal">
+      <p class="text-[11px] uppercase tracking-[0.2em] font-semibold mb-4" style="color:var(--ag-green-dark);">Already trusted by</p>
+      <div class="flex flex-wrap gap-3">
+        {buyers.map(b => <span class="text-sm font-medium bg-white px-4 py-2 rounded-full border" style="color:var(--ag-ink);border-color:var(--ag-border);">{b}</span>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY TEASER -->
+<section class="py-24 px-6 sm:px-14 max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
+  <div class="ag-reveal rounded-2xl overflow-hidden order-2 lg:order-1">
+    <img src="/images/mandprabha/team-social-audit.jpg" alt="Mandprabha FPC directors and members" class="w-full h-full object-cover" loading="lazy" />
+  </div>
+  <div class="ag-reveal order-1 lg:order-2">
+    <div class="ag-badge mb-4">Who Grows This</div>
+    <h2 class="ag-display mb-5" style="font-size:clamp(1.8rem,4vw,3rem);color:var(--ag-green-dark);">Led entirely by women</h2>
+    <p class="text-sm leading-relaxed mb-6" style="color:var(--ag-muted);">
+      In the drought-hills of Man Taluka, 439 shareholders — 97% of them small and marginal farmers — built a company with a
+      fully women-led board. Turnover nearly doubled in one year, from ₹3.48 Cr to ₹6.90 Cr, and the company has created
+      15 local jobs.
+    </p>
+    <a href="/mandprabhafpo/about/" class="ag-btn-outline inline-flex items-center gap-2 text-sm px-6 py-2.5 rounded-full">Meet the team →</a>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section style="background:var(--ag-orange);" class="py-16">
+  <div class="max-w-4xl mx-auto px-6 text-center ag-reveal">
+    <h2 class="ag-display text-white mb-4" style="font-size:clamp(1.6rem,4vw,2.6rem);">Ready to order wholesale?</h2>
+    <p class="text-white/90 text-sm mb-8">Tell us the product, quantity, and delivery location — we'll get back with pricing and lead time.</p>
+    <div class="flex flex-wrap gap-3 justify-center">
+      <a href={whatsapp('General product enquiry')} target="_blank" rel="noopener" class="ag-btn-whatsapp inline-flex items-center gap-2 text-sm px-7 py-3 rounded-full">WhatsApp Us</a>
+      <a href={mailto('General product enquiry')} class="inline-flex items-center gap-2 bg-white text-sm font-semibold px-7 py-3 rounded-full" style="color:var(--ag-orange-dark);">Email Us</a>
+      <a href={`tel:${PHONE_TEL}`} class="inline-flex items-center gap-2 border border-white/60 text-white text-sm font-medium px-7 py-3 rounded-full">Call {PHONE}</a>
+    </div>
+  </div>
+</section>
+
+</MandprabhaLayout>

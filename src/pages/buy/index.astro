@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const brands = [
+  { name: '24 Mantra Organic', type: 'Certified organic', millets: 'Foxtail, Kodo, Little, Barnyard, Browntop', where: 'Amazon, BigBasket, website', rating: 5 },
+  { name: 'Tata Soulfull', type: 'Mass market, good quality', millets: 'Ragi, Jowar, Foxtail, multi-millet blends', where: 'Swiggy Instamart, Blinkit, Amazon', rating: 4 },
+  { name: 'Millet Amma', type: 'Small-batch, Hyderabad-based', millets: 'All 9 millets including Browntop', where: 'Website, Hyderabad stores', rating: 5 },
+  { name: 'Slurrp Farm', type: 'Kids-focused millet products', millets: 'Ragi, Jowar, multi-millet', where: 'Amazon, FirstCry, website', rating: 4 },
+  { name: 'Pro Nature', type: 'Certified organic', millets: 'Foxtail, Kodo, Barnyard, Little', where: 'Amazon, Flipkart, organic stores', rating: 4 },
+  { name: 'Troo Good', type: 'Large-scale branded snacks (~₹120 cr turnover)', millets: 'Ragi, Jowar multi-millet chikkis, parathas, bars', where: 'Amazon, Blinkit, retail chains', rating: 4 },
+  { name: 'Health Sutra', type: 'Regional brand, strong in AP/Telangana', millets: 'Jowar, Ragi flakes, dosa batter, biscuits', where: 'Amazon, ~3,000 supermarkets in AP/Telangana', rating: 4 },
+];
+
+const hyderabadStores = [
+  { name: 'Rythu Bazaar', area: 'Multiple locations', what: 'Direct farmer market. Cheapest prices. Limited variety on millets.', best: 'Jowar, Bajra, Ragi' },
+  { name: 'Organic Mandya', area: 'Jubilee Hills, Banjara Hills', what: 'Karnataka-origin organic store. Strong millet section.', best: 'Browntop, Foxtail, Ragi' },
+  { name: 'Sahaja Aharam', area: 'Himayatnagar', what: 'Farmer collective. All small millets including Browntop.', best: 'All small millets' },
+  { name: 'More Supermarket', area: 'Hitech City, Kondapur', what: 'Mainstream supermarket with expanding millet section.', best: 'Ragi, Bajra, Jowar' },
+  { name: 'IKEA Food Hall', area: 'Hitech City', what: 'Surprisingly good millet grain section.', best: 'Foxtail, Kodo' },
+];
+---
+<BaseLayout
+  title="Where to Buy Millets in India — Hyderabad, Bangalore, Pune | shreeanna.life"
+  description="Tested and reviewed: where to buy all 9 Shree Anna millets in Hyderabad, Bangalore, and online. Brand reviews, price comparison, and quality tips."
+>
+  <div class="max-w-5xl mx-auto px-4 py-16">
+    <div class="text-center mb-12">
+      <p class="text-terracotta text-sm font-semibold uppercase tracking-widest mb-2">Tested & Reviewed</p>
+      <h1 class="text-5xl font-bold text-soil mb-4">Where to Buy Millets</h1>
+      <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+        The complete buying guide for all 9 Shree Anna millets — brands, stores, prices, and quality tips.
+      </p>
+    </div>
+
+    <!-- Price guide -->
+    <div class="bg-white rounded-2xl border border-amber-100 p-6 mb-10 shadow-sm">
+      <h2 class="text-xl font-bold text-soil mb-4">Rough price guide (₹ per kg, 2025)</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+        <div class="bg-amber-50 rounded-lg p-3"><strong>Jowar:</strong> ₹60–80</div>
+        <div class="bg-amber-50 rounded-lg p-3"><strong>Bajra:</strong> ₹50–70</div>
+        <div class="bg-amber-50 rounded-lg p-3"><strong>Ragi:</strong> ₹70–100</div>
+        <div class="bg-amber-50 rounded-lg p-3"><strong>Foxtail:</strong> ₹100–150</div>
+        <div class="bg-amber-50 rounded-lg p-3"><strong>Kodo:</strong> ₹120–160</div>
+        <div class="bg-amber-50 rounded-lg p-3"><strong>Little Millet:</strong> ₹120–180</div>
+        <div class="bg-amber-50 rounded-lg p-3"><strong>Barnyard:</strong> ₹130–180</div>
+        <div class="bg-amber-50 rounded-lg p-3"><strong>Proso:</strong> ₹150–200</div>
+        <div class="bg-gold/20 rounded-lg p-3"><strong>⭐ Browntop:</strong> ₹250–320</div>
+      </div>
+    </div>
+
+    <!-- Brands -->
+    <h2 class="text-3xl font-bold text-soil mb-6">Online brands — reviewed</h2>
+    <div class="space-y-4 mb-12">
+      {brands.map(b => (
+        <div class="bg-white rounded-2xl border border-amber-100 p-5 shadow-sm">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="font-bold text-soil text-lg">{b.name}</h3>
+              <p class="text-xs text-terracotta font-medium mt-0.5">{b.type}</p>
+              <p class="text-sm text-gray-600 mt-1"><strong>Millets available:</strong> {b.millets}</p>
+              <p class="text-sm text-gray-600"><strong>Where:</strong> {b.where}</p>
+            </div>
+            <div class="text-xl">{'★'.repeat(b.rating)}{'☆'.repeat(5 - b.rating)}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Hyderabad stores -->
+    <h2 class="text-3xl font-bold text-soil mb-6">Hyderabad — physical stores</h2>
+    <div class="space-y-4 mb-12">
+      {hyderabadStores.map(s => (
+        <div class="bg-white rounded-2xl border border-amber-100 p-5 shadow-sm">
+          <h3 class="font-bold text-soil">{s.name} <span class="text-gray-400 font-normal text-sm">— {s.area}</span></h3>
+          <p class="text-sm text-gray-600 mt-1">{s.what}</p>
+          <p class="text-xs text-terracotta mt-1 font-medium">Best for: {s.best}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Quality tips -->
+    <div class="bg-soil text-white rounded-2xl p-8">
+      <h3 class="text-xl font-bold mb-4">How to check millet quality before buying</h3>
+      <ul class="space-y-2 text-white/80 text-sm">
+        <li>✓ <strong>Smell:</strong> Should be neutral to slightly nutty. Any musty smell = avoid.</li>
+        <li>✓ <strong>Colour:</strong> Uniform, no discolouration or dark spots</li>
+        <li>✓ <strong>Packaging date:</strong> Buy within 6 months of milling date if printed</li>
+        <li>✓ <strong>Husk:</strong> Small millets should be dehusked (clean grain). Whole grain = longer cooking</li>
+        <li>✓ <strong>Organic certification:</strong> Look for NPOP or India Organic logo for verified organic</li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

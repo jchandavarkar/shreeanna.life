@@ -1,0 +1,29 @@
+Subject: A review of "The Missing Link in FPO Development" — and how it maps to what we're building
+
+Dear Sagar,
+
+I read your book cover to cover — twice. This is the first book on FPOs I've come across that treats the FPO as a business problem rather than a development deliverable, and the field grounding shows on every page. Some honest thoughts, as one practitioner to another.
+
+What works
+
+- The institution-vs-enterprise distinction is the right central insight. The scene in the Madhya Pradesh training hall — perfectly kept registers, silence when asked about repeat buyers — is the most honest opening any FPO book has produced. I've been in that exact room.
+- The four questions are a genuinely sharp diagnostic. Question Two ("why would a buyer choose *this* FPO?") and Question Three ("what happens when the grant ends?") do in fifteen minutes what most capacity-building programmes fail to do in years.
+- Chapter 6.4 on trade finance is the most valuable section in the book. The working-capital trap is real, under-covered, and quietly kills more FPOs than market access ever does. The "don't only calculate your margin, calculate your cash-flow cycle" line should be on every FPO boardroom wall.
+- Chapter 6.9 — stop waiting for buyers to find you, go where they gather — is the practical advice most trainers never give.
+- The toolkit at the back is the right ending: not theory, but a thing a Board can actually fill in.
+
+Where I'd push back
+
+- The Purpose/vision chapters run long relative to the market chapters. Your unique contribution is chapters 6.4–6.9; that's where you lose most competing books, and where you could have gone deeper.
+- The book identifies the missing link as *business thinking* — then stops exactly at the point where the infrastructure needed to close a deal (compliance, traceability, trade finance, a buyer network) exceeds what any single FPO can build. The book names the gap; it doesn't solve the mechanism. For the many FPOs that can't afford a marketing department, a compliance officer, or 15 days of working capital, "business thinking" alone doesn't get the container shipped. That gap is where I think a sequel — or a platform — has to live.
+- Question Four is declared "the only question that truly matters," yet the book never operationalizes it. The Health Check asks whether farmer incomes are improving, but there's no concrete KPI or measurement method for member-income uplift. If you could put a number on it, that would be the single biggest upgrade to the scorecard argument.
+- The brand chapters lean on AMUL and Sahyadri — both extraordinary and both decades in the making. I'd have valued more on how a 300-farmer FPO, not a future Sahyadri, gets its first consumer label right.
+
+The BHOOMI connection
+
+From my side: I'm building BHOOMI, an agricultural trade infrastructure platform — we turn fragmented producers (FPOs, SHGs, smallholders) into a verified supply network for domestic and international buyers, with full traceability and automated export compliance. Your book reads like a spec for what we're building. Section 6.4 and 6.9 are essentially our business case — the trade-finance unlock and the "go where buyers gather" acquisition strategy map directly onto our financial-enablement and trade-fair channels.
+
+Reading it has already changed what we do: we've adopted your FPO Business Health Check as the screening for admitting producers into our verified network, and we're adding a farmer-prosperity gate (member income uplift, share of surplus procured) alongside our supply/demand/trade/revenue milestones. If the book's purpose was to change how FPOs are judged and built, you can count it as working — it changed ours.
+
+Warm regards,
+Jayant

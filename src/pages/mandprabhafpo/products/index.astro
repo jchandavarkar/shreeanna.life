@@ -1,0 +1,123 @@
+---
+import MandprabhaLayout from '../../../layouts/MandprabhaLayout.astro';
+import { whatsapp, mailto, rajma, pulses, grains, valueAdded, faqs, PHONE, PHONE_TEL, EMAIL } from '../../../data/mandprabha';
+---
+<MandprabhaLayout
+  title="Buy Rajma, Pulses & Grains Wholesale — AgroGems Product Catalogue"
+  description="Full wholesale product catalogue from AgroGems (Mandprabha FPC): 8 rajma / kidney bean varieties, chana, moong, urad, jowar, bajra, ragi, jaggery and turmeric. Get a quote via WhatsApp."
+>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [...rajma, ...pulses, ...grains, ...valueAdded].map((p, i) => ({
+    "@type": "ListItem", "position": i + 1,
+    "item": { "@type": "Product", "name": p.name, "category": "Pulses, Grains & Rajma" }
+  }))
+})} />
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
+})} />
+
+<!-- HEADER -->
+<section style="background:var(--ag-green-light);" class="py-20">
+  <div class="max-w-7xl mx-auto px-6 sm:px-14">
+    <div class="ag-badge mb-5">Our Products</div>
+    <h1 class="ag-display mb-5" style="font-size:clamp(2.2rem,5.5vw,4rem);color:var(--ag-green-dark);">
+      Eight rajma varieties.<br/>A full pantry beyond.
+    </h1>
+    <p class="max-w-xl text-sm" style="color:var(--ag-muted);">
+      Grown in the clean air and mineral soil of the Satara hills — the rare softness that built AgroGems' name in the Delhi trade.
+      Tap any product to WhatsApp us directly for a quote.
+    </p>
+  </div>
+</section>
+
+<!-- RAJMA -->
+<section id="rajma" class="py-20 px-6 sm:px-14 max-w-7xl mx-auto scroll-mt-20">
+  <h2 class="ag-display mb-8" style="font-size:clamp(1.5rem,3vw,2.2rem);color:var(--ag-ink);">
+    Satara Signature Rajma <span class="font-normal text-base" style="color:var(--ag-muted);">— featured</span>
+  </h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    {rajma.map(r => (
+      <div class="ag-card p-6">
+        <div class="w-10 h-10 rounded-full mb-4 border border-black/10" style={`background:${r.color};`}></div>
+        <h3 class="font-semibold text-sm mb-1.5" style="color:var(--ag-ink);">{r.name}</h3>
+        <p class="text-xs leading-relaxed mb-4" style="color:var(--ag-muted);">{r.note}</p>
+        <a href={whatsapp(r.name)} target="_blank" rel="noopener" class="text-[11px] font-semibold inline-flex items-center gap-1" style="color:var(--ag-orange-dark);">Enquire on WhatsApp →</a>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- PULSES / GRAINS / VALUE-ADDED -->
+<section class="py-4 px-6 sm:px-14 max-w-7xl mx-auto grid lg:grid-cols-3 gap-10">
+  <div id="pulses" class="scroll-mt-20">
+    <h3 class="ag-display mb-5" style="font-size:1.4rem;color:var(--ag-ink);">Pulses</h3>
+    <div class="space-y-2.5">
+      {pulses.map(p => (
+        <a href={whatsapp(p.name)} target="_blank" rel="noopener" class="ag-card group flex items-center justify-between gap-3 p-3.5 hover:shadow-md transition-shadow">
+          <span class="flex items-center gap-3">
+            <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/10" style={`background:${p.color};`}></span>
+            <span class="text-sm font-medium" style="color:var(--ag-ink);">{p.name}</span>
+          </span>
+          <span class="text-[10px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity" style="color:var(--ag-orange-dark);">Enquire →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <div id="grains" class="scroll-mt-20">
+    <h3 class="ag-display mb-5" style="font-size:1.4rem;color:var(--ag-ink);">Local Grains</h3>
+    <div class="space-y-2.5">
+      {grains.map(g => (
+        <a href={whatsapp(g.name)} target="_blank" rel="noopener" class="ag-card group flex items-center justify-between gap-3 p-3.5 hover:shadow-md transition-shadow">
+          <span class="flex items-center gap-3">
+            <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/10" style={`background:${g.color};`}></span>
+            <span class="text-sm font-medium" style="color:var(--ag-ink);">{g.name}</span>
+          </span>
+          <span class="text-[10px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity" style="color:var(--ag-orange-dark);">Enquire →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <div id="value-added" class="scroll-mt-20">
+    <h3 class="ag-display mb-5" style="font-size:1.4rem;color:var(--ag-ink);">Jaggery & Turmeric</h3>
+    <div class="space-y-2.5">
+      {valueAdded.map(v => (
+        <a href={whatsapp(v.name)} target="_blank" rel="noopener" class="ag-card group flex items-center justify-between gap-3 p-3.5 hover:shadow-md transition-shadow">
+          <span class="flex items-center gap-3">
+            <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/10" style={`background:${v.color};`}></span>
+            <span class="text-sm font-medium" style="color:var(--ag-ink);">{v.name}</span>
+          </span>
+          <span class="text-[10px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity" style="color:var(--ag-orange-dark);">Enquire →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<div class="px-6 sm:px-14 max-w-7xl mx-auto mt-10 mb-4">
+  <a href={mailto('General product enquiry')} class="ag-btn-primary inline-flex items-center gap-2 text-sm px-7 py-3 rounded-full">
+    Request full price list & spec sheet →
+  </a>
+</div>
+
+<!-- FAQ -->
+<section class="py-24 px-6 sm:px-14 max-w-4xl mx-auto">
+  <div class="ag-badge mb-5">Buyer FAQ</div>
+  <h2 class="ag-display mb-10" style="font-size:clamp(1.6rem,3.5vw,2.4rem);color:var(--ag-green-dark);">Before you order</h2>
+  <div class="space-y-4">
+    {faqs.map(f => (
+      <div class="ag-card p-6">
+        <h3 class="font-semibold text-sm mb-2" style="color:var(--ag-ink);">{f.q}</h3>
+        <p class="text-sm leading-relaxed" style="color:var(--ag-muted);">{f.a}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+</MandprabhaLayout>

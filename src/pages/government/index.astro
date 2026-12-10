@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const schemes = [
+  {
+    name: 'PM RKVY — Rashtriya Krishi Vikas Yojana',
+    budget: '₹8,500 crore (2025–26)',
+    who: 'Farmers, FPOs, Agri startups',
+    what: 'Supports millet crop diversification, cluster demonstrations, high-yielding variety seeds, modern farm machinery. States can promote Shree Anna with approval of State Level Sanctioning Committee.',
+    apply: 'State Agriculture Department',
+    link: 'https://rkvy.nic.in',
+  },
+  {
+    name: 'PM-FME — Formalisation of Micro Food Processing Enterprises',
+    budget: '₹2,000 crore (2025–26)',
+    who: 'Micro food processing units, home-based millet businesses',
+    what: 'Credit-linked subsidy of 35% on project cost (max ₹10 lakh). Over 3,300 millet entrepreneurs have received loans totalling ₹173 crore.',
+    apply: 'State Nodal Agency / MoFPI portal',
+    link: 'https://pmfme.mofpi.gov.in',
+  },
+  {
+    name: 'PLI Scheme for Millet-Based Products (PLISMBP)',
+    budget: '₹793 crore approved for 29 companies',
+    who: 'Food processing companies launching millet-based RTE/RTC products',
+    what: 'Production-linked incentive for branded Ready-to-Eat and Ready-to-Cook millet products. Sales by beneficiaries grew from ₹35 crore (2020-21) to ₹814 crore (2024-25).',
+    apply: 'Ministry of Food Processing Industries',
+    link: 'https://mofpi.gov.in',
+  },
+  {
+    name: 'Sub-Mission on Nutri-Cereals (SMNC)',
+    budget: 'Under ₹8,000 Cr Krishionnati Yojana umbrella',
+    who: 'Farmers growing jowar, bajra, ragi, foxtail, kodo, barnyard, little millet',
+    what: 'Cluster demonstrations on farmers\' fields, seed distribution, farm mechanisation support, training and capacity building.',
+    apply: 'District Agriculture Office',
+    link: 'https://agricoop.nic.in',
+  },
+  {
+    name: 'AgriSure Fund',
+    budget: '₹750 crore (2024)',
+    who: 'Agri startups including millet cultivation and processing',
+    what: 'Blended capital fund announced in Budget 2024. Supports millet-focused startups with equity and debt financing. Managed by NABARD.',
+    apply: 'NABARD / SFAC',
+    link: 'https://nabard.org',
+  },
+  {
+    name: 'IIMR Training & Entrepreneurship Programs',
+    budget: 'Subsidised by GOI',
+    who: 'Entrepreneurs, food technologists, aspiring millet business owners',
+    what: 'Entrepreneurship Foundation Program in Millets (EFPM) — covers food technologies, regulatory requirements, funding avenues, branding, packaging, marketing, and export. Industrial visits to processing units.',
+    apply: 'IIMR Hyderabad — millets.res.in',
+    link: 'https://millets.res.in',
+  },
+  {
+    name: 'PM POSHAN — Millets in School Meals',
+    budget: '₹6.19–10.17 cooking cost/child/day (revised May 2025)',
+    who: 'Government & government-aided schools, ~11.8 crore children nationwide',
+    what: 'In 2025 the Centre asked states/UTs to introduce millets (jowar, bajra, ragi) into the mid-day meal menu under PM POSHAN, especially in districts where millets are a culturally accepted staple, and to procure them locally from FPOs and women\'s SHGs under "Vocal for Local." Uttar Pradesh, for instance, added bajre ki khichdi to its Friday menu in July 2025.',
+    apply: 'State School Education Department',
+    link: 'https://pmposhan.education.gov.in',
+  },
+  {
+    name: 'Shree Anna Abhiyan — Odisha Millets Mission',
+    budget: '₹600 Cr (2025–26) → ₹415 Cr proposed (2026–27)',
+    who: 'Tribal & rainfed-area farmers across Odisha',
+    what: 'India\'s largest and most-cited state millet mission, active across 177 blocks in 30 districts, targeting a 25% rise in local millet consumption, 1,000+ post-harvest/processing units, and a Millet Service Centre in every district (2024-25 to 2026-27 phase). Despite 93% fund utilisation in 2025-26, the proposed 2026-27 outlay was cut nearly 31%, shrinking the planned demonstration area from 1.5 lakh to 1 lakh hectares — a decision farmer groups and FPOs have flagged as a risk to the mission\'s momentum.',
+    apply: 'Odisha Dept. of Agriculture & Farmers\' Empowerment',
+    link: 'https://milletsodisha.com',
+  },
+];
+---
+<BaseLayout
+  title="Shree Anna Government Schemes 2025 — Complete Plain Language Guide | shreeanna.life"
+  description="Every central and state government scheme for Shree Anna millets explained in plain language. PM RKVY, PM-FME, PLISMBP, AgriSure Fund — how to apply, budgets, who qualifies."
+>
+  <div class="max-w-5xl mx-auto px-4 py-16">
+    <div class="text-center mb-12">
+      <p class="text-terracotta text-sm font-semibold uppercase tracking-widest mb-2">Your Money Is Waiting</p>
+      <h1 class="text-5xl font-bold text-soil mb-4">Shree Anna Government Schemes</h1>
+      <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+        The Government of India has allocated over ₹8,000 crore for millet promotion.
+        Here is every scheme — who qualifies, what you get, and how to apply.
+        In plain language. No bureaucratic jargon.
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 text-center">
+      <div class="bg-amber-50 rounded-2xl p-5">
+        <div class="text-2xl font-bold text-gold">₹8,000+ Cr</div>
+        <div class="text-xs text-gray-500 mt-1">Total 2025–26 allocation</div>
+      </div>
+      <div class="bg-green-50 rounded-2xl p-5">
+        <div class="text-2xl font-bold text-soil">500+</div>
+        <div class="text-xs text-gray-500 mt-1">Active Shree Anna startups</div>
+      </div>
+      <div class="bg-orange-50 rounded-2xl p-5">
+        <div class="text-2xl font-bold text-terracotta">3,300+</div>
+        <div class="text-xs text-gray-500 mt-1">Millet entrepreneurs supported</div>
+      </div>
+      <div class="bg-purple-50 rounded-2xl p-5">
+        <div class="text-2xl font-bold text-purple-700">102</div>
+        <div class="text-xs text-gray-500 mt-1">Nations at Global Millets Conference</div>
+      </div>
+      <div class="bg-amber-50 rounded-2xl p-5">
+        <div class="text-2xl font-bold text-gold">180.15 lakh MT</div>
+        <div class="text-xs text-gray-500 mt-1">India's millet production, 2024–25</div>
+      </div>
+      <div class="bg-green-50 rounded-2xl p-5">
+        <div class="text-2xl font-bold text-soil">$37 Mn</div>
+        <div class="text-xs text-gray-500 mt-1">Millet export value, 2024–25 (89,165 MT)</div>
+      </div>
+      <div class="bg-orange-50 rounded-2xl p-5">
+        <div class="text-2xl font-bold text-terracotta">₹4,886/qtl</div>
+        <div class="text-xs text-gray-500 mt-1">Ragi MSP 2025–26 (+₹596, largest hike)</div>
+      </div>
+      <div class="bg-purple-50 rounded-2xl p-5">
+        <div class="text-2xl font-bold text-purple-700">₹2,775/qtl</div>
+        <div class="text-xs text-gray-500 mt-1">Bajra MSP 2025–26 (~63% margin over cost)</div>
+      </div>
+    </div>
+
+    <p class="text-xs text-gray-500 text-center max-w-2xl mx-auto mb-12 -mt-6">
+      MSP figures per Cabinet-approved Kharif Marketing Season 2025–26 prices; jowar (hybrid) is
+      ₹3,699/qtl and jowar (maldandi) ₹3,749/qtl. Export figures and production data are for
+      FY2024–25, the latest full year reported as of mid-2026.
+    </p>
+
+    <!-- Schemes -->
+    <div class="space-y-6">
+      {schemes.map((s, i) => (
+        <div class="bg-white rounded-2xl border border-amber-100 p-6 shadow-sm">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <h2 class="text-xl font-bold text-soil mb-1">{s.name}</h2>
+              <div class="flex flex-wrap gap-3 mb-3">
+                <span class="text-xs bg-gold/20 text-amber-800 rounded-full px-3 py-1 font-semibold">{s.budget}</span>
+                <span class="text-xs bg-green-100 text-green-800 rounded-full px-3 py-1">{s.who}</span>
+              </div>
+              <p class="text-gray-700 text-sm leading-relaxed mb-3">{s.what}</p>
+              <p class="text-xs text-gray-500">
+                <strong>How to apply:</strong> {s.apply}
+              </p>
+            </div>
+            <a href={s.link} target="_blank" rel="noopener" class="shrink-0 text-xs font-semibold text-terracotta hover:underline">
+              Official site →
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Contact tip -->
+    <div class="mt-12 bg-soil text-white rounded-2xl p-8 text-center">
+      <h3 class="text-2xl font-bold mb-3">Building a millet food business?</h3>
+      <p class="text-white/80 mb-5">
+        Have questions about which scheme applies to your business? Reach out for a practical conversation.
+      </p>
+      <a href="mailto:hello@shreeanna.life" class="inline-block bg-gold text-soil font-bold px-6 py-3 rounded-full hover:bg-amber-400 transition">
+        Get in Touch
+      </a>
+    </div>
+  </div>
+</BaseLayout>
